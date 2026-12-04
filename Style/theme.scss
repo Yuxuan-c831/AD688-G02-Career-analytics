@@ -1,0 +1,30 @@
+/*-- scss:defaults --*/
+
+$body-bg: #ffffff;
+$body-color: #1e293b;
+$primary: #0f766e;
+$link-color: #0f766e;
+$headings-color: #14243e;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$line-height-base: 1.65;
+
+$navbar-bg: #14243e;
+$navbar-fg: #ffffff;
+$navbar-hl: #99f6e4;
+
+/*-- scss:rules --*/
+
+main h2 {
+  border-bottom: 1px solid #dbe4ee;
+  padding-bottom: 0.35rem;
+}
+
+.quarto-title .title {
+  letter-spacing: -0.025em;
+}
+
+main blockquote {
+  border-left: 4px solid #0f766e;
+  background: #f0fdfa;
+  padding: 0.75rem 1rem;
+}
