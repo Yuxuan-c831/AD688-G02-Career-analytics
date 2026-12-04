@@ -25,10 +25,11 @@ website:
 
 format:
   html:
-    theme: cosmo
-    css: styles.css
-    toc: true
-    code-fold: true
+    theme: 
+      - cosmo
+      - Style/theme.scss
+    toc: false
+    page-layout: article
 
 execute:
   echo: true
