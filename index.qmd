@@ -1,9 +1,16 @@
 ---
-title: "Career Analytics Project"
+title: "Research Introduction"
+bibliography: references.bib
+csl: csl/econometrica.csl
+format:
+    html:
+        toc: true
 ---
 
-## Project Overview
+# Introduction
 
-This website will present a data-driven career analysis using the MET Employability dataset.
+We are considering the career pathways in to the NAICS industry 6113 (Colleges, Universities, and Professional Schools)
 
-The industry and career pathway will be selected before the analysis begins.
+@lendel2010impact The presence of research universities has a positive and economically meaningful effect on metropolitan economies, with the pattern of statistical significance and the signs of the regression coefficients suggesting this impact is above cyclical economic changes.
+**Impact by Business Cycle Phase:** The impact of research universities on regional economic outcomes is very strong in the expansion phase of the business cycle (1998–2001), while during the contraction phase (2002–2004), only prominent research universities have a strong and statistically significant impact on regional economies.
+
