@@ -1,0 +1,11 @@
+pandas<3.0
+numpy
+matplotlib
+seaborn
+plotly
+python-dotenv
+requests
+pyarrow
+jupyter
+scikit-learn
+statsmodels

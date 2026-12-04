@@ -1,0 +1,9 @@
+---
+title: "Career Analytics Project"
+---
+
+## Project Overview
+
+This website will present a data-driven career analysis using the MET Employability dataset.
+
+The industry and career pathway will be selected before the analysis begins.
