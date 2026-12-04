@@ -1,7 +1,6 @@
 ---
 title: "Research Introduction"
 bibliography: references.bib
-csl: csl/econometrica.csl
 format:
     html:
         toc: true
