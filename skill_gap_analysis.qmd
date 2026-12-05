@@ -2,4 +2,252 @@
 title: "Skill Gap Analysis"
 ---
 
-Content will be added after the project scope is finalized.
+
+## Most Frequently Recorded Skills
+
+This analysis uses the 66 postings in the Business and Management Analyst cohort defined in Data Preparation. Skill counts are calculated once per posting, and percentages use all 66 postings as the denominator.
+
+The percentages use all selected candidate postings as the
+denominator. A missing skill list does not establish that a
+posting requires no skills.
+
+
+
+```{python}
+#| echo: false
+
+import pandas as pd
+from IPython.display import display
+
+# Load the same candidate sample used in Career Evaluation.
+candidates = pd.read_csv(
+    "data/interim/career_candidates_6113_broad.csv",
+    usecols=["ID", "review_decision"],
+    dtype={"ID": "string"},
+)
+
+decisions = candidates["review_decision"].fillna("").str.strip().str.lower()
+selected_ids = candidates.loc[decisions.eq("include"), "ID"].str.strip()
+selected_ids = selected_ids.dropna()
+selected_ids = selected_ids[selected_ids.ne("")].unique()
+
+# Load skill records and match them to the selected postings.
+target_jobs = pd.read_parquet(
+    "data/processed/target_analyst_jobs.parquet",
+    columns=["job_id"],
+)
+selected_ids = target_jobs["job_id"].astype("string").str.strip().dropna()
+selected_ids = selected_ids[selected_ids.ne("")].unique()
+
+skills = pd.read_parquet(
+    "data/processed/target_analyst_skills.parquet",
+    columns=["job_id", "skill"],
+)
+skills["job_id"] = skills["job_id"].astype("string").str.strip()
+skills["skill"] = skills["skill"].astype("string").str.strip().replace("", pd.NA)
+
+selected_skills = (
+    skills.loc[skills["job_id"].isin(selected_ids)]
+    .dropna(subset=["skill"])
+    .drop_duplicates(subset=["job_id", "skill"])
+)
+
+total_postings = len(selected_ids)
+postings_with_skills = selected_skills["job_id"].nunique()
+
+if total_postings == 0:
+    print("No candidate postings are marked as included.")
+else:
+    print(
+        f"Across {total_postings} selected candidate postings, "
+        f"{postings_with_skills} have at least one recorded skill."
+    )
+
+    if postings_with_skills == 0:
+        print("No skill records matched the selected posting IDs.")
+    else:
+        top_skills = (
+            selected_skills.groupby("skill")["job_id"]
+            .nunique()
+            .rename("Postings")
+            .rename_axis("Skill")
+            .reset_index()
+            .sort_values(["Postings", "Skill"], ascending=[False, True])
+            .head(12)
+            .reset_index(drop=True)
+        )
+
+        top_skills["Share of all selected postings"] = (
+            top_skills["Postings"] / total_postings
+        ).map(lambda share: f"{share:.1%}")
+
+        display(top_skills)
+```
+
+## Skills by Category
+
+The overall ranking shows which skills were recorded most often across
+the Business and Management Analyst cohort. The tables below show the
+most frequently recorded skills within each category supplied by the
+dataset. A skill is counted once per posting within its category, and
+each percentage uses all selected postings as the denominator.
+
+```{python}
+#| echo: false
+
+from IPython.display import Markdown
+
+category_skills = pd.read_parquet(
+    "data/processed/target_analyst_skills.parquet",
+    columns=["job_id", "skill", "skill_category"],
+)
+
+for column in ["job_id", "skill", "skill_category"]:
+    category_skills[column] = (
+        category_skills[column].astype("string").str.strip().replace("", pd.NA)
+    )
+
+category_skills = (
+    category_skills.loc[category_skills["job_id"].isin(selected_ids)]
+    .dropna(subset=["skill", "skill_category"])
+    .drop_duplicates(subset=["job_id", "skill", "skill_category"])
+)
+
+if total_postings == 0 or category_skills.empty:
+    print("No categorized skill records are available.")
+else:
+    category_coverage = (
+        category_skills.groupby("skill_category")["job_id"]
+        .nunique()
+        .rename("Postings with a recorded skill")
+        .rename_axis("Skill category")
+        .reset_index()
+    )
+    category_coverage["Share of all selected postings"] = (
+        category_coverage["Postings with a recorded skill"] / total_postings
+    ).map("{:.1%}".format)
+    display(category_coverage)
+
+    for category, records in category_skills.groupby("skill_category"):
+        display(Markdown(f"### {category} Skills"))
+
+        ranking = (
+            records.groupby("skill")["job_id"]
+            .nunique()
+            .rename("Postings")
+            .rename_axis("Skill")
+            .reset_index()
+            .sort_values(["Postings", "Skill"], ascending=[False, True])
+            .head(5)
+            .reset_index(drop=True)
+        )
+        ranking["Share of all selected postings"] = (
+            ranking["Postings"] / total_postings
+        ).map("{:.1%}".format)
+        display(ranking)
+```
+
+A posting can contribute to more than one category. Category shares
+can therefore add up to more than 100%.
+
+### Analytics Skills in the Cohort
+
+Data Analysis and Data Quality were each recorded in two of the 66
+postings (3.0%), and Power BI was recorded in one (1.5%). These
+mentions provide some evidence of analytics work within the cohort.
+For students evaluating a particular role, the original job description
+can provide more detail about the tools used and the level of
+proficiency expected.
+
+## Analysis-Related Job Titles
+
+We compare two title-based definitions within the 66-posting Business
+and Management Analyst cohort. The narrow definition matches titles
+containing “analytics.” The broader definition also includes “analyst”
+and “analysis.” The two counts overlap because the broader definition
+includes the narrow group.
+
+```{python}
+#| echo: false
+
+title_jobs = pd.read_parquet(
+    "data/processed/target_analyst_jobs.parquet",
+    columns=["job_id", "title_clean"],
+).dropna(subset=["job_id"]).drop_duplicates(subset=["job_id"])
+
+titles = title_jobs["title_clean"].astype("string").str.strip()
+analytics_title = titles.str.contains(r"\banalytics\b", case=False, na=False)
+analysis_title = titles.str.contains(
+    r"\b(?:analysts?|analysis|analytics)\b",
+    case=False,
+    na=False,
+)
+
+title_summary = pd.DataFrame({
+    "Title screen": ["Analytics only", "Analyst, Analysis, or Analytics"],
+    "Postings": [int(analytics_title.sum()), int(analysis_title.sum())],
+})
+
+if not title_jobs.empty:
+    title_summary["Share of cohort"] = (
+        title_summary["Postings"] / len(title_jobs)
+    ).map("{:.1%}".format)
+
+display(title_summary)
+
+if analysis_title.any():
+    print("Most frequent titles under the broader definition:")
+
+    title_ranking = (
+        titles.loc[analysis_title]
+        .str.replace(r"\s+", " ", regex=True)
+        .str.casefold()
+        .value_counts()
+        .head(10)
+        .rename_axis("Job title")
+        .reset_index(name="Postings")
+    )
+    title_ranking["Job title"] = title_ranking["Job title"].str.title()
+    display(title_ranking)
+```
+
+The title counts describe the roles represented in this cohort.
+The skill counts above describe qualifications recorded in the postings.
+Because the cohort was selected using analyst-related titles, the broad
+title match is expected to be common within this sample.
+
+## Skill Gap and Learning Priorities
+
+The skill counts show which capabilities were recorded in the
+candidate postings. To turn those results into a learning plan,
+we compare selected skills with evidence from our coursework
+and projects.
+
+| Skill | Current evidence | Next step |
+| --- | --- | --- |
+| Python and data analysis | Used Python and PySpark to prepare job-posting data and summarize salary patterns in AD688. | Build a reproducible analysis of an education dataset and explain the findings in a short report. |
+| Data visualization | Created interactive charts with Plotly and presented results in Quarto. | Use the same analysis to build a dashboard in Tableau or Power BI if that tool appears in the selected postings. |
+| Data quality | Checked missing education and experience fields and reviewed duplicate flags in this project. | Document validation rules and report how missing or inconsistent records affect the results. |
+
+### Personal Skill Assessment
+
+Both team members rated their current skills on a 1–5 scale. We use
+level 3 as the target for each skill. At this level, a student can
+complete common tasks independently.
+
+| Skill | M1 current level | M2 current level | Target level | Postings | Gap per member | Weighted priority per member |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Data Analysis | 3 | 3 | 3 | 2 of 66 | 0 | 0.0000 |
+| Data Quality | 3 | 3 | 3 | 2 of 66 | 0 | 0.0000 |
+| Power BI | 2 | 2 | 3 | 1 of 66 | 1 | 0.0152 |
+
+The skill gap is the target level minus the current level, with a
+minimum of zero. Weighted priority is the gap multiplied by the share
+of the 66 postings that recorded the skill.
+
+Both members met the project target for Data Analysis and Data Quality
+based on their self-ratings. Power BI was the only assessed skill
+below target for both members. A shared practice goal is for each
+member to independently build a dashboard with a summary chart and
+a filter using an education dataset.
+
