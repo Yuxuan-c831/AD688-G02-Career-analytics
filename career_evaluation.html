@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -74,6 +74,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -161,9 +164,358 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Content will be added after the project scope is finalized.</p>
+<section id="career-scope-and-screening" class="level2">
+<h2 class="anchored" data-anchor-id="career-scope-and-screening">Career Scope and Screening</h2>
+<p>This evaluation examines data analytics roles in colleges, universities, and professional schools (NAICS 6113). A keyword search of job titles and descriptions identified 128 candidate records after excluding records flagged as duplicates. We review the hiring institution and job duties before including a posting in the career sample.</p>
+</section>
+<section id="minimum-education-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="minimum-education-requirements">Minimum Education Requirements</h2>
+<div id="d810cb6f" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-stdout">
+<pre><code>Included postings: 128
+Postings with an education value: 108</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Minimum education</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of included postings (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>High school diploma or equivalent</td>
+<td>63</td>
+<td>49.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Bachelor's degree</td>
+<td>22</td>
+<td>17.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Missing in dataset</td>
+<td>20</td>
+<td>15.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Associate's degree</td>
+<td>15</td>
+<td>11.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Master's degree</td>
+<td>4</td>
+<td>3.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Postsecondary nondegree award</td>
+<td>3</td>
+<td>2.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Doctoral or professional degree</td>
+<td>1</td>
+<td>0.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="minimum-work-experience" class="level2">
+<h2 class="anchored" data-anchor-id="minimum-work-experience">Minimum Work Experience</h2>
+<div id="1b116349" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-stdout">
+<pre><code>Included postings: 128
+Postings with a recorded minimum of at least 0 years: 91</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Recorded minimum experience</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of included postings (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0 years (recorded)</td>
+<td>77</td>
+<td>60.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>More than 0, under 3 years</td>
+<td>8</td>
+<td>6.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3 to under 5 years</td>
+<td>2</td>
+<td>1.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>5 years or more</td>
+<td>4</td>
+<td>3.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Missing or invalid</td>
+<td>37</td>
+<td>28.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="education-and-experience-together" class="level2">
+<h2 class="anchored" data-anchor-id="education-and-experience-together">Education and Experience Together</h2>
+<div id="2c630b21" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Recorded minimum experience</th>
+<th data-quarto-table-cell-role="th">0 years (recorded)</th>
+<th data-quarto-table-cell-role="th">3 years or more</th>
+<th data-quarto-table-cell-role="th">Missing or invalid</th>
+<th data-quarto-table-cell-role="th">More than 0, under 3 years</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Recorded minimum education</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Associate's degree</th>
+<td>8</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bachelor's degree</th>
+<td>4</td>
+<td>1</td>
+<td>16</td>
+<td>1</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Doctoral or professional degree</th>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">High school diploma or equivalent</th>
+<td>54</td>
+<td>1</td>
+<td>5</td>
+<td>3</td>
+<td>63</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Master's degree</th>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing in dataset</th>
+<td>5</td>
+<td>2</td>
+<td>11</td>
+<td>2</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Postsecondary nondegree award</th>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>77</td>
+<td>6</td>
+<td>37</td>
+<td>8</td>
+<td>128</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>This table summarizes recorded education and experience fields for the 128 keyword-matched candidate postings. The screening may capture employers and roles outside higher education analytics, so the results describe the candidate sample.</p>
+</section>
+<section id="findings-and-career-implications" class="level2">
+<h2 class="anchored" data-anchor-id="findings-and-career-implications">Findings and Career Implications</h2>
+<p>Of the 128 candidate postings, 77 (60.2%) had a recorded minimum experience of zero years, and 37 (28.9%) had missing or invalid experience values. A high school diploma or equivalent was the most common recorded minimum education level (63 postings), followed by a bachelor’s degree (22 postings). Education was missing for 20 postings.</p>
+<p>Among the 77 postings with zero years of recorded experience, 54 also listed a high school diploma or equivalent, while four listed a bachelor’s degree. These counts describe the keyword-screened sample, which includes some employers and roles outside higher education analytics. Job seekers can use the sample to identify roles worth reviewing and then check the employer, duties, and qualifications in the original posting.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>The evaluation is based on 128 postings identified through a keyword search. Broad terms such as “analyst” can capture roles outside higher education analytics, while relevant roles with different titles or descriptions may be missed.</p>
+<p>Minimum education was missing for 20 postings, and minimum experience was missing or invalid for 37. A recorded value of zero years should be checked against the original posting before treating a role as open to applicants without prior experience. The results therefore describe the candidate sample and should be interpreted as exploratory.</p>
+</section>
+<section id="sensitivity-to-screening-rules" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-to-screening-rules">Sensitivity to Screening Rules</h2>
+<p>The broad keyword screen uses both job titles and descriptions. To see how the screening rule affects the results, we compare the full candidate sample with the subset matched by job title. We also report how many candidates were added by searching job descriptions.</p>
+<div id="cb7c5bc1" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Match source</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Title only</td>
+<td>51</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Description only</td>
+<td>44</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Both title and description</td>
+<td>33</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Neither or missing match flags</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="comparison-of-education-and-experience" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-of-education-and-experience">Comparison of Education and Experience</h3>
+<p>The title-matched subset includes postings that matched both fields. The description-only subset shows what the broader search added. Percentages use the number of postings in each group as the denominator.</p>
+<div id="ef63a60d" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Screening group</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Bachelor's degree recorded</th>
+<th data-quarto-table-cell-role="th">Education missing</th>
+<th data-quarto-table-cell-role="th">Zero years recorded</th>
+<th data-quarto-table-cell-role="th">Experience missing or invalid</th>
+<th data-quarto-table-cell-role="th">Zero years recorded (%)</th>
+<th data-quarto-table-cell-role="th">Experience missing or invalid (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>All candidates</td>
+<td>128</td>
+<td>22</td>
+<td>20</td>
+<td>77</td>
+<td>37</td>
+<td>60.2</td>
+<td>28.9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Title matched</td>
+<td>84</td>
+<td>7</td>
+<td>10</td>
+<td>66</td>
+<td>14</td>
+<td>78.6</td>
+<td>16.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Description only</td>
+<td>44</td>
+<td>15</td>
+<td>10</td>
+<td>11</td>
+<td>23</td>
+<td>25.0</td>
+<td>52.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>This comparison shows how the reported qualifications change when the screening rule changes. Both groups may contain postings outside higher education analytics. The results describe recorded qualifications in the candidate sample.</p>
+<p>The broader screen added 44 postings that matched the job description alone. Zero years of minimum experience was recorded for 66 of the 84 title-matched postings (78.6%) and 11 of the 44 description-only postings (25.0%). Experience was missing or invalid for 16.7% of the title-matched postings and 52.3% of the description-only postings. The difference in data coverage limits what we can conclude about entry-level accessibility from these two groups.</p>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
