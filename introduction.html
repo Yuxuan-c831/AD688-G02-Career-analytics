@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -46,7 +65,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-282ac8af36b3f548ab30b1d252faf5ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2a621649f18dab13f8ac96be97a78448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -161,11 +180,51 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Content will be added after the project scope is finalized.</p>
+<section id="research-purpose" class="level2">
+<h2 class="anchored" data-anchor-id="research-purpose">Research Purpose</h2>
+<p>This project explores data analytics careers in colleges, universities, and professional schools (NAICS 6113). We focus on how job postings can help students understand the education, experience, and skills associated with analytics work in higher education.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
+<ol type="1">
+<li><p>What does the dataset show about the broader job market in NAICS 6113?</p></li>
+<li><p>What education and experience requirements are recorded for postings identified through an analytics keyword screen?</p></li>
+<li><p>Which skills appear in the selected postings, and how do screening choices and missing information affect our interpretation?</p>
+<h2 id="data-scope-and-analytical-approach" class="anchored">Data Scope and Analytical Approach</h2></li>
+</ol>
+<p>Our starting dataset contains 1,039 job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). The Market Baseline uses this industry dataset to describe the broader job market. See the <a href="./data_preparation.html">Data Preparation</a> page for the cleaning steps and the sample used for each analysis.</p>
+<p>For the <a href="./career_evaluation.html">Career Evaluation</a>, we searched job titles and descriptions for analytics-related terms. After excluding records flagged as duplicates, the screen identified 128 candidates. We use this sample to summarize recorded education and experience requirements and to compare postings matched by title with those matched only by description.</p>
+<p>The 128 records are keyword matches. Some postings may fall outside higher education analytics, and some qualification fields are missing. We therefore interpret the results as an exploratory description of the screened postings.</p>
+</section>
+<section id="research-background" class="level2">
+<h2 class="anchored" data-anchor-id="research-background">Research Background</h2>
+<p>Research universities can contribute to regional economic activity <span class="citation" data-cites="lendel2010impact">(<a href="#ref-lendel2010impact" role="doc-biblioref">Lendel 2010</a>)</span>. Within higher education, analytics work can support decisions about enrollment, student retention, program evaluation, and institutional reporting. These responsibilities can appear under different job titles, including data analyst, institutional research analyst, and reporting analyst.</p>
+<p>For students exploring this career path, job postings can show how employers describe the work and what qualifications they list. We examine both job titles and descriptions because a title alone may not reveal whether data analysis is a significant part of the role.</p>
+</section>
+<section id="how-to-read-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-the-results">How to Read the Results</h2>
+<p>Students exploring analytics careers in higher education can use the results to identify job titles worth searching for and qualifications worth checking in the original postings. The market baseline provides context for NAICS 6113, while the career evaluation examines education and experience in the keyword-screened sample. The skill gap analysis examines the skills that appear in the postings.</p>
+<p>The findings depend on the dataset and screening rules. Some candidates may fall outside the target career pathway, and some postings lack qualification information. These results can guide further research into specific roles and employers.</p>
+</section>
+<section id="analytics-in-higher-education" class="level2">
+<h2 class="anchored" data-anchor-id="analytics-in-higher-education">Analytics in Higher Education</h2>
+<p>Colleges and universities make decisions about which programs to offer, how to support students, and where to allocate resources. Data analysts can help answer questions such as: Which programs are seeing changes in enrollment? At what point do students tend to leave a program? How do participation and completion rates vary across student groups? Answering these questions can involve combining records from different systems, checking data quality, and explaining the results to decision-makers.</p>
+<p>For students exploring this career path, the work can take several forms. An institutional research role might analyze enrollment and graduation patterns. An admissions reporting role might track how applicants move from application to enrollment. A program evaluation role might examine participation and outcomes. These examples help explain why our search covers job descriptions as well as titles.</p>
+</section>
+<section id="industry-and-career-scope" class="level2">
+<h2 class="anchored" data-anchor-id="industry-and-career-scope">Industry and Career Scope</h2>
+<p>We use NAICS 6113 to define the industry scope and look for analytics responsibilities within that industry. A posting can come from a university and still be unrelated to analytics. Likewise, a title such as “Analyst” can describe very different responsibilities depending on the employer and department. We therefore treat keyword matches as candidates and use the career evaluation to show how the choice of screening rule affects the results.</p>
+<p>This distinction matters for students who want to decide which roles to search for and what to prepare before applying. For example, an applicant can use the postings to identify relevant qualifications, then compare those qualifications with their coursework and portfolio. The project provides a starting point for that comparison by showing which requirements appear in the sample and where information is missing.</p>
 
 
 
-</main> <!-- /main -->
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-lendel2010impact" class="csl-entry" role="listitem">
+Lendel, Iryna. 2010. <span>“The Impact of Research Universities on Regional Economies: The Concept of University Products.”</span> <em>Economic Development Quarterly</em> 24 (3): 210–30.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

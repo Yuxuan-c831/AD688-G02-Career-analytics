@@ -42,11 +42,11 @@
     "text": "Validation and Output\n\n\nShow code\nassert len(jobs) == 1039\nassert jobs[\"job_id\"].nunique() == 1039\nassert jobs[\"industry_code\"].dropna().eq(6113).all()\nassert jobs[\"posted_date\"].notna().all()\nassert not (jobs[\"minimum_experience\"].dropna() &lt; 0).any()\nassert not (jobs[\"maximum_experience\"].dropna() &lt; 0).any()\n\ncomplete_experience = (\n    jobs[\"minimum_experience\"].notna()\n    & jobs[\"maximum_experience\"].notna()\n)\n\nassert not (\n    jobs.loc[complete_experience, \"minimum_experience\"]\n    &gt; jobs.loc[complete_experience, \"maximum_experience\"]\n).any()\n\nvalid_salary_range = (\n    jobs[\"annual_salary_from\"].notna()\n    & jobs[\"annual_salary_to\"].notna()\n)\n\nassert not (\n    jobs.loc[valid_salary_range, \"annual_salary_from\"]\n    &gt; jobs.loc[valid_salary_range, \"annual_salary_to\"]\n).any()\n\njobs = jobs.drop(columns=\"salary_evidence\")\n\njobs.to_parquet(\n    processed_dir / \"jobs_clean.parquet\",\n    index=False\n)\n\nskills_long.to_parquet(\n    processed_dir / \"skills_long.parquet\",\n    index=False\n)\n\n\n\n\nShow code\ncoverage = pd.DataFrame({\n    \"Field\": [\n        \"Clean job title\",\n        \"Location\",\n        \"Valid annual salary\",\n        \"Minimum experience\",\n        \"Maximum experience\",\n        \"Education\",\n        \"Employment type\",\n        \"Remote type\",\n        \"Skills\"\n    ],\n    \"Usable postings\": [\n        jobs[\"title_clean\"].notna().sum(),\n        jobs[\"location\"].notna().sum(),\n        jobs[\"annual_salary\"].notna().sum(),\n        jobs[\"minimum_experience\"].notna().sum(),\n        jobs[\"maximum_experience\"].notna().sum(),\n        jobs[\"education_levels\"].str.len().gt(0).sum(),\n        jobs[\"employment_types\"].str.len().gt(0).sum(),\n        jobs[\"remote_type\"].notna().sum(),\n        jobs[\"skills\"].str.len().gt(0).sum()\n    ]\n})\n\ncoverage[\"Coverage\"] = (\n    coverage[\"Usable postings\"]\n    .div(len(jobs))\n    .mul(100)\n    .round(1)\n    .astype(str)\n    .add(\"%\")\n)\n\ncoverage\n\n\n\n\n\n\n\n\n\nField\nUsable postings\nCoverage\n\n\n\n\n0\nClean job title\n1039\n100.0%\n\n\n1\nLocation\n1039\n100.0%\n\n\n2\nValid annual salary\n138\n13.3%\n\n\n3\nMinimum experience\n702\n67.6%\n\n\n4\nMaximum experience\n571\n55.0%\n\n\n5\nEducation\n935\n90.0%\n\n\n6\nEmployment type\n847\n81.5%\n\n\n7\nRemote type\n263\n25.3%\n\n\n8\nSkills\n921\n88.6%\n\n\n\n\n\n\n\nThe cleaned job-level dataset retains all 1,039 postings. Missing information remains missing rather than being imputed. Salary analysis is limited to the 138 postings with reliable annualized salary information, and remote-work analysis is limited to postings with a clear remote classification.\n\n\nShow code\npd.DataFrame({\n    \"Output file\": [\n        \"data/processed/jobs_clean.parquet\",\n        \"data/processed/skills_long.parquet\"\n    ],\n    \"Rows\": [\n        len(jobs),\n        len(skills_long)\n    ],\n    \"Purpose\": [\n        \"Job-level analysis\",\n        \"Skill frequency and skill-gap analysis\"\n    ]\n})\n\n\n\n\n\n\n\n\n\nOutput file\nRows\nPurpose\n\n\n\n\n0\ndata/processed/jobs_clean.parquet\n1039\nJob-level analysis\n\n\n1\ndata/processed/skills_long.parquet\n5763\nSkill frequency and skill-gap analysis"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Research Introduction",
+    "objectID": "career_evaluation.html",
+    "href": "career_evaluation.html",
+    "title": "Career Evaluation",
     "section": "",
-    "text": "Introduction\nWe are considering the career pathways in to the NAICS industry 6113 (Colleges, Universities, and Professional Schools)\nLendel (2010) The presence of research universities has a positive and economically meaningful effect on metropolitan economies, with the pattern of statistical significance and the signs of the regression coefficients suggesting this impact is above cyclical economic changes. Impact by Business Cycle Phase: The impact of research universities on regional economic outcomes is very strong in the expansion phase of the business cycle (1998–2001), while during the contraction phase (2002–2004), only prominent research universities have a strong and statistically significant impact on regional economies.\n\n\n\n\n\nReferences\n\nLendel, Iryna. 2010. “The Impact of Research Universities on Regional Economies: The Concept of University Products.” Economic Development Quarterly 24 (3): 210–30."
+    "text": "Content will be added after the project scope is finalized."
   },
   {
     "objectID": "final_recommendations.html",
@@ -56,9 +56,9 @@
     "text": "Content will be added after the project scope is finalized."
   },
   {
-    "objectID": "final_report.html",
-    "href": "final_report.html",
-    "title": "Final Report",
+    "objectID": "skill_gap_analysis.html",
+    "href": "skill_gap_analysis.html",
+    "title": "Skill Gap Analysis",
     "section": "",
     "text": "Content will be added after the project scope is finalized."
   },
@@ -126,13 +126,6 @@
     "text": "What the Market Baseline Means\nNAICS 6113 contains several different career paths within higher education. The sample includes teaching, administration, analysis, sales, technical work and institutional support. Later career comparisons should therefore evaluate specific job families and skills instead of treating the industry as one uniform occupation.\nThe results also show that education, experience, compensation do not follow one simple progression. Advanced education classifications are not always associated with more required experience while salary differences depend heavily on the type of position. Flexible work arrangements appear most clearly in contract and temporary employment. Together, these findings suggest that job function, employment structure, specific qualifications both should be considered together when evaluating career opportunities."
   },
   {
-    "objectID": "introduction.html",
-    "href": "introduction.html",
-    "title": "Introduction",
-    "section": "",
-    "text": "Content will be added after the project scope is finalized."
-  },
-  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "Team",
@@ -147,17 +140,66 @@
     "text": "Team member information and project responsibilities will be added here."
   },
   {
-    "objectID": "skill_gap_analysis.html",
-    "href": "skill_gap_analysis.html",
-    "title": "Skill Gap Analysis",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Research Introduction",
+    "section": "",
+    "text": "Introduction\nWe are considering the career pathways in to the NAICS industry 6113 (Colleges, Universities, and Professional Schools)\nLendel (2010) The presence of research universities has a positive and economically meaningful effect on metropolitan economies, with the pattern of statistical significance and the signs of the regression coefficients suggesting this impact is above cyclical economic changes. Impact by Business Cycle Phase: The impact of research universities on regional economic outcomes is very strong in the expansion phase of the business cycle (1998–2001), while during the contraction phase (2002–2004), only prominent research universities have a strong and statistically significant impact on regional economies.\n\n\n\n\n\nReferences\n\nLendel, Iryna. 2010. “The Impact of Research Universities on Regional Economies: The Concept of University Products.” Economic Development Quarterly 24 (3): 210–30."
+  },
+  {
+    "objectID": "final_report.html",
+    "href": "final_report.html",
+    "title": "Final Report",
     "section": "",
     "text": "Content will be added after the project scope is finalized."
   },
   {
-    "objectID": "career_evaluation.html",
-    "href": "career_evaluation.html",
-    "title": "Career Evaluation",
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Introduction",
     "section": "",
-    "text": "Content will be added after the project scope is finalized."
+    "text": "This project explores data analytics careers in colleges, universities, and professional schools (NAICS 6113). We focus on how job postings can help students understand the education, experience, and skills associated with analytics work in higher education."
+  },
+  {
+    "objectID": "introduction.html#research-purpose",
+    "href": "introduction.html#research-purpose",
+    "title": "Introduction",
+    "section": "",
+    "text": "This project explores data analytics careers in colleges, universities, and professional schools (NAICS 6113). We focus on how job postings can help students understand the education, experience, and skills associated with analytics work in higher education."
+  },
+  {
+    "objectID": "introduction.html#research-questions",
+    "href": "introduction.html#research-questions",
+    "title": "Introduction",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nWhat does the dataset show about the broader job market in NAICS 6113?\nWhat education and experience requirements are recorded for postings identified through an analytics keyword screen?\nWhich skills appear in the selected postings, and how do screening choices and missing information affect our interpretation?\nData Scope and Analytical Approach\n\nOur starting dataset contains 1,039 job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). The Market Baseline uses this industry dataset to describe the broader job market. See the Data Preparation page for the cleaning steps and the sample used for each analysis.\nFor the Career Evaluation, we searched job titles and descriptions for analytics-related terms. After excluding records flagged as duplicates, the screen identified 128 candidates. We use this sample to summarize recorded education and experience requirements and to compare postings matched by title with those matched only by description.\nThe 128 records are keyword matches. Some postings may fall outside higher education analytics, and some qualification fields are missing. We therefore interpret the results as an exploratory description of the screened postings."
+  },
+  {
+    "objectID": "introduction.html#research-background",
+    "href": "introduction.html#research-background",
+    "title": "Introduction",
+    "section": "Research Background",
+    "text": "Research Background\nResearch universities can contribute to regional economic activity (Lendel 2010). Within higher education, analytics work can support decisions about enrollment, student retention, program evaluation, and institutional reporting. These responsibilities can appear under different job titles, including data analyst, institutional research analyst, and reporting analyst.\nFor students exploring this career path, job postings can show how employers describe the work and what qualifications they list. We examine both job titles and descriptions because a title alone may not reveal whether data analysis is a significant part of the role."
+  },
+  {
+    "objectID": "introduction.html#how-to-read-the-results",
+    "href": "introduction.html#how-to-read-the-results",
+    "title": "Introduction",
+    "section": "How to Read the Results",
+    "text": "How to Read the Results\nStudents exploring analytics careers in higher education can use the results to identify job titles worth searching for and qualifications worth checking in the original postings. The market baseline provides context for NAICS 6113, while the career evaluation examines education and experience in the keyword-screened sample. The skill gap analysis examines the skills that appear in the postings.\nThe findings depend on the dataset and screening rules. Some candidates may fall outside the target career pathway, and some postings lack qualification information. These results can guide further research into specific roles and employers."
+  },
+  {
+    "objectID": "introduction.html#analytics-in-higher-education",
+    "href": "introduction.html#analytics-in-higher-education",
+    "title": "Introduction",
+    "section": "Analytics in Higher Education",
+    "text": "Analytics in Higher Education\nColleges and universities make decisions about which programs to offer, how to support students, and where to allocate resources. Data analysts can help answer questions such as: Which programs are seeing changes in enrollment? At what point do students tend to leave a program? How do participation and completion rates vary across student groups? Answering these questions can involve combining records from different systems, checking data quality, and explaining the results to decision-makers.\nFor students exploring this career path, the work can take several forms. An institutional research role might analyze enrollment and graduation patterns. An admissions reporting role might track how applicants move from application to enrollment. A program evaluation role might examine participation and outcomes. These examples help explain why our search covers job descriptions as well as titles."
+  },
+  {
+    "objectID": "introduction.html#industry-and-career-scope",
+    "href": "introduction.html#industry-and-career-scope",
+    "title": "Introduction",
+    "section": "Industry and Career Scope",
+    "text": "Industry and Career Scope\nWe use NAICS 6113 to define the industry scope and look for analytics responsibilities within that industry. A posting can come from a university and still be unrelated to analytics. Likewise, a title such as “Analyst” can describe very different responsibilities depending on the employer and department. We therefore treat keyword matches as candidates and use the career evaluation to show how the choice of screening rule affects the results.\nThis distinction matters for students who want to decide which roles to search for and what to prepare before applying. For example, an applicant can use the postings to identify relevant qualifications, then compare those qualifications with their coursework and portfolio. The project provides a starting point for that comparison by showing which requirements appear in the sample and where information is missing."
   }
 ]
