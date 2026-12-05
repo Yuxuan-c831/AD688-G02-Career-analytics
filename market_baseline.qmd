@@ -1,5 +1,569 @@
 ---
 title: "Market Baseline"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
 ---
 
-Content will be added after the project scope is finalized.
+## Market Overview
+
+This page describes the overall structure of the 1,039 job postings in the NAICS 6113 sample. The analysis focuses on occupation demand, listed locations, compensation, qualifications, employment type and work arrangement.
+
+The postings range from January 2 to September 29, 2026. Because 640 postings were dated in June, monthly counts may reflect the data collection process or batch posting activity. They are therefore treated as sample coverage rather than evidence of a market-wide hiring trend.
+
+```{python}
+#| label: setup
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+jobs = pd.read_parquet("data/processed/jobs_clean.parquet")
+
+jobs["title_display"] = (
+    jobs["title_clean"]
+    .astype("string")
+    .str.strip()
+    .str.casefold()
+    .str.title()
+)
+
+jobs["location_display"] = (
+    jobs["location"]
+    .astype("string")
+    .str.replace(r",\s*United States$", "", regex=True)
+    .str.strip()
+)
+
+jobs.loc[
+    jobs["location_display"].eq("United States"),
+    "location_display"
+] = pd.NA
+```
+
+```{python}
+#| label: market-summary
+
+salary = jobs["annual_salary"].dropna()
+salary_count = jobs["annual_salary"].notna().sum()
+salary_coverage = jobs["annual_salary"].notna().mean()
+remote_known = jobs["remote_type"].notna().sum()
+
+pd.DataFrame({
+    "Metric": [
+        "Total job postings",
+        "Postings with valid salary",
+        "Median annual salary",
+        "Postings with known work arrangement"
+    ],
+    "Value": [
+        f"{len(jobs):,}",
+        f"{salary_count:,} ({salary_coverage:.1%})",
+        f"${salary.median():,.0f}",
+        f"{remote_known:,} ({remote_known / len(jobs):.1%})"
+    ]
+})
+```
+
+
+## Most Common Job Titles
+
+Job titles were standardized for capitalization before counting. Different titles were kept separate unless their only difference was capitalization.
+
+```{python}
+#| label: fig-top-titles
+#| fig-cap: "Eight most frequent job titles in the NAICS 6113 sample. Capitalization variants are combined."
+#| fig-width: 10
+#| fig-height: 5.5
+
+top_titles = (
+    jobs["title_display"]
+    .value_counts()
+    .head(8)
+    .sort_values()
+)
+
+fig, ax = plt.subplots(figsize=(10, 5.5))
+
+bars = ax.barh(
+    top_titles.index,
+    top_titles.values,
+    color="#2A7F86"
+)
+
+ax.bar_label(bars, padding=4)
+ax.set_title("Most Common Job Titles")
+ax.set_xlabel("Number of job postings")
+ax.set_ylabel("")
+ax.set_xlim(0, top_titles.max() * 1.15)
+ax.grid(axis="x", alpha=0.2)
+ax.spines[["top", "right", "left"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+Management Analyst is the most common title with 25 postings after capitalization variants are combined. Teaching-related roles also appear frequently including adjunct and criminal justice instructor positions. Together, the eight titles shown represent 112 postings or 10.8% of the sample. The relatively small share indicates that hiring within NAICS 6113 covers a broad mix of teaching, administrative, analytical and support roles.
+
+
+## Where Jobs Are Listed
+
+Location labels were standardized by removing a trailing “United States” suffix. Country-only and state-only records were excluded because they do not identify a specific city.
+
+```{python}
+#| label: fig-top-locations
+#| fig-cap: "Eight most frequently listed city-level locations in the NAICS 6113 sample. Country-only and state-only records are excluded."
+#| fig-width: 10
+#| fig-height: 5.5
+
+city_locations = jobs["location_display"].dropna()
+
+city_locations = city_locations[
+    city_locations.str.contains(",", regex=False)
+]
+
+top_locations = (
+    city_locations
+    .value_counts()
+    .head(8)
+    .sort_values()
+)
+
+fig, ax = plt.subplots(figsize=(10, 5.5))
+
+bars = ax.barh(
+    top_locations.index,
+    top_locations.values,
+    color="#2A7F86"
+)
+
+ax.bar_label(bars, padding=4)
+ax.set_title("Top Listed City-Level Job Locations")
+ax.set_xlabel("Number of job postings")
+ax.set_ylabel("")
+ax.set_xlim(0, top_locations.max() * 1.25)
+ax.grid(axis="x", alpha=0.2)
+ax.spines[["top", "right", "left"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+New York has the highest number of city-level postings with 42, followed by San Antonio with 35, Philadelphia with 28 and Washington, DC with 27. Texas cities appear frequently with San Antonio, San Angelo and Austin all among the leading locations. These results describe the location labels recorded in the postings and should not be interpreted as a complete state-level comparison.
+
+
+## Salary Distribution
+
+Salary information is available for 138 of the 1,039 postings, representing 13.3% of the sample. The distribution below uses only salaries that were successfully annualized during data preparation.
+
+```{python}
+#| label: fig-salary-distribution
+#| fig-cap: "Distribution of valid annualized salaries. The shaded area represents the middle 50% of salaries, and the dashed line marks the median."
+#| fig-width: 9
+#| fig-height: 5.5
+
+from matplotlib.ticker import FuncFormatter
+
+salary_values = jobs["annual_salary"].dropna()
+
+salary_q1 = salary_values.quantile(0.25)
+salary_median = salary_values.median()
+salary_q3 = salary_values.quantile(0.75)
+
+fig, ax = plt.subplots(figsize=(9, 5.5))
+
+ax.hist(
+    salary_values,
+    bins=10,
+    color="#2A7F86",
+    edgecolor="white"
+)
+
+ax.axvspan(
+    salary_q1,
+    salary_q3,
+    color="#F4A261",
+    alpha=0.20,
+    label=f"Middle 50%: ${salary_q1:,.0f}–${salary_q3:,.0f}"
+)
+
+ax.axvline(
+    salary_median,
+    color="#D95F02",
+    linestyle="--",
+    linewidth=2,
+    label=f"Median: ${salary_median:,.0f}"
+)
+
+ax.set_title("Distribution of Annualized Salary")
+ax.set_xlabel("Annualized salary")
+ax.set_ylabel("Number of job postings")
+ax.xaxis.set_major_formatter(
+    FuncFormatter(lambda value, position: f"${value / 1000:.0f}k")
+)
+ax.grid(axis="y", alpha=0.2)
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend()
+
+plt.tight_layout()
+plt.show()
+```
+
+Valid annualized salaries are concentrated mainly between approximately $35,000 and $60,000. The median salary is $52,000 while the middle 50% ranges from $37,440 to $85,249. A smaller number of higher-paying positions extends the distribution to approximately $166,400. Because valid salary information is available for only 13.3% of the sample, these results describe postings with disclosed and successfully normalized salaries rather than the entire NAICS 6113 market.
+
+
+## Salary and Experience Requirements
+
+The following comparison uses postings that contain both a valid annualized salary and a minimum experience requirement. Experience groups are used to make the salary distributions easier to compare.
+
+```{python}
+#| label: fig-salary-experience
+#| fig-cap: "Annualized salary by minimum experience requirement. Group labels report the number of postings with both valid salary and experience information."
+#| fig-width: 9
+#| fig-height: 5.5
+
+salary_experience = jobs.loc[
+    jobs["annual_salary"].notna()
+    & jobs["minimum_experience"].notna(),
+    ["annual_salary", "minimum_experience"]
+].copy()
+
+salary_experience["experience_group"] = pd.cut(
+    salary_experience["minimum_experience"],
+    bins=[-0.01, 0, 1, 2, float("inf")],
+    labels=["0 years", "1 year", "2 years", "3+ years"]
+)
+
+group_order = ["0 years", "1 year", "2 years", "3+ years"]
+group_data = []
+group_labels = []
+
+for group in group_order:
+    values = salary_experience.loc[
+        salary_experience["experience_group"] == group,
+        "annual_salary"
+    ]
+
+    if len(values) > 0:
+        group_data.append(values)
+        group_labels.append(f"{group}\n(n={len(values)})")
+
+fig, ax = plt.subplots(figsize=(9, 5.5))
+
+boxplot = ax.boxplot(
+    group_data,
+    tick_labels=group_labels,
+    patch_artist=True,
+    showfliers=True,
+    medianprops={
+        "color": "#D95F02",
+        "linewidth": 2
+    }
+)
+
+for box in boxplot["boxes"]:
+    box.set_facecolor("#2A7F86")
+    box.set_alpha(0.75)
+
+ax.set_title("Annualized Salary by Minimum Experience Requirement")
+ax.set_xlabel("Minimum experience requirement")
+ax.set_ylabel("Annualized salary")
+ax.yaxis.set_major_formatter(
+    FuncFormatter(lambda value, position: f"${value / 1000:.0f}k")
+)
+ax.grid(axis="y", alpha=0.2)
+ax.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+Only 69 postings contain both a valid annualized salary and a minimum experience requirement. Among them, 54 list no required experience and have a median salary of approximately $39,000. The 3+ years group has a higher median salary of approximately $64,000, although it contains only 10 postings. The one-year and two-year groups are too small for reliable comparison. Therefore, this figure suggests that positions requiring more experience may offer higher salaries but the limited and uneven sample does not support a general conclusion for the entire NAICS 6113 market.
+
+
+## Education and Experience Expectations
+
+Education classifications are available for most postings in the sample. Because a posting may contain more than one education classification, the categories are not mutually exclusive. The figure compares the frequency of each education level with the share of postings that require at least one year of experience.
+
+```{python}
+#| label: fig-education-experience
+#| fig-cap: "Education classifications and experience expectations in the NAICS 6113 sample. The right panel uses postings with a known minimum-experience value. A posting may appear in more than one education category."
+#| fig-width: 12
+#| fig-height: 6
+
+from matplotlib.ticker import PercentFormatter
+
+education = (
+    jobs[["education_levels", "minimum_experience"]]
+    .explode("education_levels")
+    .reset_index()
+    .rename(columns={
+        "index": "job_id",
+        "education_levels": "education_level"
+    })
+)
+
+education["education_level"] = (
+    education["education_level"]
+    .astype("string")
+    .str.strip()
+)
+
+education = education.dropna(subset=["education_level"])
+
+education = education.drop_duplicates(
+    subset=["job_id", "education_level"]
+)
+
+education_counts = (
+    education.groupby("education_level")["job_id"]
+    .nunique()
+    .rename("posting_count")
+)
+
+experience_known = education.dropna(
+    subset=["minimum_experience"]
+).copy()
+
+experience_known["requires_experience"] = (
+    experience_known["minimum_experience"] >= 1
+)
+
+experience_summary = (
+    experience_known.groupby("education_level")
+    .agg(
+        experience_records=("job_id", "nunique"),
+        experience_required_share=("requires_experience", "mean")
+    )
+)
+
+education_summary = (
+    education_counts.to_frame()
+    .join(experience_summary)
+    .dropna()
+    .sort_values("posting_count")
+)
+
+positions = range(len(education_summary))
+
+fig, (ax1, ax2) = plt.subplots(
+    1,
+    2,
+    figsize=(12, 6),
+    sharey=True,
+    gridspec_kw={"width_ratios": [1, 1.15]}
+)
+
+bars1 = ax1.barh(
+    positions,
+    education_summary["posting_count"],
+    color="#2A7F86"
+)
+
+ax1.bar_label(
+    bars1,
+    padding=4,
+    fmt="%.0f"
+)
+
+ax1.set_yticks(
+    list(positions),
+    labels=education_summary.index
+)
+
+ax1.set_title("Postings by Education Classification")
+ax1.set_xlabel("Number of job postings")
+ax1.set_ylabel("")
+ax1.set_xlim(
+    0,
+    education_summary["posting_count"].max() * 1.18
+)
+ax1.grid(axis="x", alpha=0.2)
+ax1.spines[["top", "right", "left"]].set_visible(False)
+
+bars2 = ax2.barh(
+    positions,
+    education_summary["experience_required_share"],
+    color="#E09F3E"
+)
+
+for position, share, sample_size in zip(
+    positions,
+    education_summary["experience_required_share"],
+    education_summary["experience_records"]
+):
+    ax2.text(
+        share + 0.02,
+        position,
+        f"{share:.0%} (n={sample_size:.0f})",
+        va="center"
+    )
+
+ax2.set_title("Share Requiring at Least 1 Year")
+ax2.set_xlabel("Share of postings with known experience")
+ax2.set_xlim(0, 1.18)
+ax2.xaxis.set_major_formatter(PercentFormatter(1.0))
+ax2.grid(axis="x", alpha=0.2)
+ax2.spines[["top", "right", "left"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+High school diploma or equivalent is the most frequently listed education classification which appearing in 425 postings then followed by associate’s and bachelor’s degrees. This shows that employment in NAICS 6113 includes a broad range of administrative, instructional, technical and support positions rather than only advanced-degree academic roles. Among postings with known experience information, only 6% of the high school category require at least one year of experience compared with 33% for bachelor’s degree positions and 35% for postsecondary nondegree awards. However, the relationship is not linear as the corresponding shares are 21% for master’s degrees and 22% for doctoral or professional degrees. Education level and prior work experience therefore appear to represent different dimensions of job requirements. Because a posting may contain multiple education classifications, the category counts should not be added together.
+
+
+## Employment Type and Work Arrangement
+
+The final comparison examines whether work arrangements differ across employment types. Postings without a classified work arrangement are retained as “Unclassified” so that missing information remains visible. Because a posting may list more than one employment type, the employment categories are not mutually exclusive.
+
+```{python}
+#| label: fig-employment-work-arrangement
+#| fig-cap: "Work arrangement within each employment type. Percentages are calculated separately within each employment category. Unclassified represents postings without a known on-site, hybrid, or remote designation."
+#| fig-width: 10
+#| fig-height: 6
+
+import numpy as np
+from matplotlib.ticker import PercentFormatter
+
+employment = (
+    jobs[["employment_types", "remote_type"]]
+    .explode("employment_types")
+    .reset_index()
+    .rename(columns={
+        "index": "job_id",
+        "employment_types": "employment_type"
+    })
+)
+
+employment["employment_type"] = (
+    employment["employment_type"]
+    .astype("string")
+    .str.strip()
+)
+
+employment = employment.dropna(
+    subset=["employment_type"]
+)
+
+employment = employment.drop_duplicates(
+    subset=["job_id", "employment_type"]
+)
+
+employment["work_arrangement"] = (
+    employment["remote_type"]
+    .astype("string")
+    .fillna("Unclassified")
+)
+
+employment_order = [
+    "Full-time",
+    "Part-time",
+    "Temporary",
+    "Contract",
+    "Internship"
+]
+
+arrangement_order = [
+    "On-site",
+    "Hybrid",
+    "Remote",
+    "Unclassified"
+]
+
+arrangement_counts = pd.crosstab(
+    employment["employment_type"],
+    employment["work_arrangement"]
+)
+
+arrangement_counts = arrangement_counts.reindex(
+    index=employment_order,
+    columns=arrangement_order,
+    fill_value=0
+)
+
+arrangement_counts = arrangement_counts.loc[
+    arrangement_counts.sum(axis=1) > 0
+]
+
+arrangement_shares = arrangement_counts.div(
+    arrangement_counts.sum(axis=1),
+    axis=0
+)
+
+sample_sizes = arrangement_counts.sum(axis=1)
+
+y_positions = np.arange(len(arrangement_shares))
+left_positions = np.zeros(len(arrangement_shares))
+
+colors = {
+    "On-site": "#2A7F86",
+    "Hybrid": "#E09F3E",
+    "Remote": "#457B9D",
+    "Unclassified": "#B8B8B8"
+}
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+for arrangement in arrangement_order:
+    values = arrangement_shares[arrangement].to_numpy()
+
+    ax.barh(
+        y_positions,
+        values,
+        left=left_positions,
+        label=arrangement,
+        color=colors[arrangement]
+    )
+
+    for position, value, left_value in zip(
+        y_positions,
+        values,
+        left_positions
+    ):
+        if value >= 0.05:
+            ax.text(
+                left_value + value / 2,
+                position,
+                f"{value:.0%}",
+                ha="center",
+                va="center",
+                fontsize=9
+            )
+
+    left_positions += values
+
+ax.set_yticks(
+    y_positions,
+    labels=[
+        f"{employment_type} (n={sample_sizes[employment_type]:,})"
+        for employment_type in arrangement_shares.index
+    ]
+)
+
+ax.invert_yaxis()
+ax.set_title("Work Arrangement Within Employment Types")
+ax.set_xlabel("Share within employment type")
+ax.set_ylabel("")
+ax.set_xlim(0, 1)
+ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+ax.grid(axis="x", alpha=0.2)
+ax.spines[["top", "right", "left"]].set_visible(False)
+ax.legend(
+    title="Work arrangement",
+    bbox_to_anchor=(1.02, 1),
+    loc="upper left"
+)
+
+plt.tight_layout()
+plt.show()
+```
+
+Work-arrangement information is incomplete across every employment type with unclassified shares ranging from 44% for contract positions to 77% for full-time positions. Among the available classifications, contract work stands out because 32% of contract postings are identified as remote compared with approximately 5% to 10% for the other employment types. Temporary positions have the highest hybrid share at 20%, while internships have the highest on-site share at 27%. These patterns suggest that flexible work arrangements may be more common in contract and temporary employment while internships are more likely to require an on-site presence. However, the high level of unclassified information means that these results shouldn't be representative of all NAICS 6113 positions.
+
+
+## What the Market Baseline Means
+
+NAICS 6113 contains several different career paths within higher education. The sample includes teaching, administration, analysis, sales, technical work and institutional support. Later career comparisons should therefore evaluate specific job families and skills instead of treating the industry as one uniform occupation.
+
+The results also show that education, experience, compensation do not follow one simple progression. Advanced education classifications are not always associated with more required experience while salary differences depend heavily on the type of position. Flexible work arrangements appear most clearly in contract and temporary employment. Together, these findings suggest that job function, employment structure, specific qualifications both should be considered together when evaluating career opportunities.
