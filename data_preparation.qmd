@@ -1,5 +1,426 @@
 ---
 title: "Data Preparation"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
 ---
 
-Content will be added after the project scope is finalized.
+## Data Source and Scope
+
+The analysis uses 1,039 job postings from the Jobs 2026 dataset. All selected records belong to NAICS 6113, Colleges, Universities, and Professional Schools. The source file contains 288 columns. The original file is retained without modification, while the following steps create smaller processed datasets for the project analysis.
+
+```{python}
+#| label: load-data
+
+from ast import literal_eval
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+raw_path = Path("data/raw/naics_6113_jobs.parquet")
+processed_dir = Path("data/processed")
+processed_dir.mkdir(parents=True, exist_ok=True)
+
+raw = pd.read_parquet(raw_path)
+
+jobs = pd.DataFrame({
+    "job_id": raw["ID"],
+    "posted_date": raw["POSTED"],
+    "title_original": raw["TITLE_NAME"],
+    "title_clean": raw["TITLE_CLEAN"],
+    "location": raw["LOCATION"],
+    "industry_code": raw["NAICS_2022_4"],
+    "industry_name": raw["NAICS_2022_4_NAME"],
+    "annual_salary": raw["NORMALIZED_SALARY"],
+    "annual_salary_from": raw["NORMALIZED_SALARY_FROM"],
+    "annual_salary_to": raw["NORMALIZED_SALARY_TO"],
+    "salary_status": raw["SALARY_NORMALIZATION_STATUS"],
+    "salary_evidence": raw["TEXT_PAY_EVIDENCE"],
+    "minimum_experience": raw["MIN_YEARS_EXPERIENCE"],
+    "maximum_experience": raw["MAX_YEARS_EXPERIENCE"],
+    "education_levels": raw["EDUCATION_LEVELS_NAME"],
+    "employment_types": raw["EMPLOYMENT_TYPE_NAME"],
+    "remote_type": raw["REMOTE_TYPE_NAME"],
+    "skills": raw["SKILLS_NAME"],
+    "specialized_skills": raw["SPECIALIZED_SKILLS_NAME"],
+    "common_skills": raw["COMMON_SKILLS_NAME"],
+    "software_skills": raw["SOFTWARE_SKILLS_NAME"]
+})
+```
+
+## Cleaning Rules
+
+The preparation process applies the following rules:
+
+- Use `ID` as the unique job identifier and convert posting dates to a valid date format.
+- Use the cleaned title for grouped analysis while retaining the original title.
+- Convert experience fields to numeric values without filling missing observations.
+- Parse education and skill fields from stored text into lists.
+- Standardize employment types and split postings that contain multiple types.
+- Combine `Onsite` and `On-site`, while treating `None` and `Unknown` remote classifications as missing.
+- Use only annualized salary records marked as `hourly_x2080` or `annual_unchanged`.
+- Correct two records stored as `$55` when their source evidence explicitly reports `$55,000`.
+
+```{python}
+#| label: cleaning-functions
+
+def parse_list(value):
+    if isinstance(value, (list, tuple, set, np.ndarray)):
+        items = list(value)
+    elif pd.isna(value):
+        return []
+    else:
+        text = str(value).strip()
+
+        if text.casefold() in {"", "none", "nan", "[]"}:
+            return []
+
+        try:
+            parsed = literal_eval(text)
+        except (ValueError, SyntaxError):
+            parsed = [text]
+
+        if isinstance(parsed, (list, tuple, set, np.ndarray)):
+            items = list(parsed)
+        else:
+            items = [parsed]
+
+    cleaned = []
+
+    for item in items:
+        if item is None:
+            continue
+
+        item = str(item).strip()
+
+        if item and item.casefold() not in {"none", "nan"}:
+            cleaned.append(item)
+
+    return list(dict.fromkeys(cleaned))
+
+
+def normalize_employment(value):
+    if pd.isna(value):
+        return []
+
+    text = str(value).strip()
+
+    if text.casefold() in {"", "none", "unknown", "nan"}:
+        return []
+
+    mapping = {
+        "full time": "Full-time",
+        "part time": "Part-time",
+        "contract": "Contract",
+        "temporary": "Temporary",
+        "internship": "Internship"
+    }
+
+    normalized = []
+
+    for item in text.split(","):
+        key = item.casefold().replace("_", " ").replace("-", " ")
+        key = " ".join(key.split())
+        label = mapping.get(key)
+
+        if label and label not in normalized:
+            normalized.append(label)
+
+    return normalized
+
+
+def normalize_remote(value):
+    if pd.isna(value):
+        return pd.NA
+
+    key = str(value).casefold().replace("_", " ").replace("-", " ")
+    key = " ".join(key.split())
+
+    mapping = {
+        "remote": "Remote",
+        "hybrid": "Hybrid",
+        "onsite": "On-site",
+        "on site": "On-site"
+    }
+
+    return mapping.get(key, pd.NA)
+```
+
+```{python}
+#| label: clean-fields
+
+jobs["job_id"] = pd.to_numeric(
+    jobs["job_id"],
+    errors="coerce"
+).astype("Int64")
+
+jobs["posted_date"] = pd.to_datetime(
+    jobs["posted_date"],
+    errors="coerce"
+).dt.normalize()
+
+jobs["industry_code"] = pd.to_numeric(
+    jobs["industry_code"],
+    errors="coerce"
+).astype("Int64")
+
+text_columns = [
+    "title_original",
+    "title_clean",
+    "location",
+    "industry_name"
+]
+
+for column in text_columns:
+    jobs[column] = (
+        jobs[column]
+        .astype("string")
+        .str.strip()
+        .replace("", pd.NA)
+    )
+
+jobs["title_clean"] = jobs["title_clean"].fillna(
+    jobs["title_original"]
+)
+
+experience_columns = [
+    "minimum_experience",
+    "maximum_experience"
+]
+
+for column in experience_columns:
+    jobs[column] = pd.to_numeric(
+        jobs[column],
+        errors="coerce"
+    )
+
+list_columns = [
+    "education_levels",
+    "skills",
+    "specialized_skills",
+    "common_skills",
+    "software_skills"
+]
+
+for column in list_columns:
+    jobs[column] = jobs[column].apply(parse_list)
+
+jobs["employment_types"] = jobs["employment_types"].apply(
+    normalize_employment
+)
+
+jobs["remote_type"] = jobs["remote_type"].apply(
+    normalize_remote
+).astype("string")
+```
+
+## Salary Preparation
+
+```{python}
+#| label: clean-salary
+
+salary_columns = [
+    "annual_salary",
+    "annual_salary_from",
+    "annual_salary_to"
+]
+
+for column in salary_columns:
+    jobs[column] = pd.to_numeric(
+        jobs[column],
+        errors="coerce"
+    )
+
+valid_salary_statuses = [
+    "hourly_x2080",
+    "annual_unchanged"
+]
+
+valid_salary = jobs["salary_status"].isin(
+    valid_salary_statuses
+)
+
+jobs.loc[~valid_salary, salary_columns] = np.nan
+
+salary_fix = (
+    jobs["annual_salary"].eq(55)
+    & jobs["salary_status"].eq("annual_unchanged")
+)
+
+salary_fix_count = int(salary_fix.sum())
+
+jobs.loc[salary_fix, salary_columns] = 55000
+
+assert salary_fix_count == 2
+```
+
+## Skill Dataset
+
+The job-level dataset keeps the complete list of skills for each posting. A second long-format dataset provides one row for each job-skill combination and identifies specialized, common, software, and otherwise unclassified skills.
+
+```{python}
+#| label: create-skill-data
+
+skill_frames = []
+
+skill_categories = {
+    "specialized_skills": "Specialized",
+    "common_skills": "Common",
+    "software_skills": "Software"
+}
+
+for column, category in skill_categories.items():
+    frame = jobs[
+        ["job_id", "title_clean", column]
+    ].explode(column)
+
+    frame = frame.rename(columns={column: "skill"})
+    frame["skill_category"] = category
+    skill_frames.append(frame)
+
+categorized_skills = pd.concat(
+    skill_frames,
+    ignore_index=True
+)
+
+all_skills = jobs[
+    ["job_id", "title_clean", "skills"]
+].explode("skills")
+
+all_skills = all_skills.rename(
+    columns={"skills": "skill"}
+)
+
+all_skills["skill_category"] = "Other"
+
+skills_long = pd.concat(
+    [categorized_skills, all_skills],
+    ignore_index=True
+)
+
+skills_long["skill"] = (
+    skills_long["skill"]
+    .astype("string")
+    .str.strip()
+)
+
+skills_long = skills_long[
+    skills_long["skill"].notna()
+    & skills_long["skill"].ne("")
+]
+
+skills_long = (
+    skills_long
+    .drop_duplicates(["job_id", "skill"])
+    .sort_values(["skill", "job_id"])
+    .reset_index(drop=True)
+)
+```
+
+## Validation and Output
+
+```{python}
+#| label: validate-and-save
+
+assert len(jobs) == 1039
+assert jobs["job_id"].nunique() == 1039
+assert jobs["industry_code"].dropna().eq(6113).all()
+assert jobs["posted_date"].notna().all()
+assert not (jobs["minimum_experience"].dropna() < 0).any()
+assert not (jobs["maximum_experience"].dropna() < 0).any()
+
+complete_experience = (
+    jobs["minimum_experience"].notna()
+    & jobs["maximum_experience"].notna()
+)
+
+assert not (
+    jobs.loc[complete_experience, "minimum_experience"]
+    > jobs.loc[complete_experience, "maximum_experience"]
+).any()
+
+valid_salary_range = (
+    jobs["annual_salary_from"].notna()
+    & jobs["annual_salary_to"].notna()
+)
+
+assert not (
+    jobs.loc[valid_salary_range, "annual_salary_from"]
+    > jobs.loc[valid_salary_range, "annual_salary_to"]
+).any()
+
+jobs = jobs.drop(columns="salary_evidence")
+
+jobs.to_parquet(
+    processed_dir / "jobs_clean.parquet",
+    index=False
+)
+
+skills_long.to_parquet(
+    processed_dir / "skills_long.parquet",
+    index=False
+)
+```
+
+```{python}
+#| label: coverage-summary
+
+coverage = pd.DataFrame({
+    "Field": [
+        "Clean job title",
+        "Location",
+        "Valid annual salary",
+        "Minimum experience",
+        "Maximum experience",
+        "Education",
+        "Employment type",
+        "Remote type",
+        "Skills"
+    ],
+    "Usable postings": [
+        jobs["title_clean"].notna().sum(),
+        jobs["location"].notna().sum(),
+        jobs["annual_salary"].notna().sum(),
+        jobs["minimum_experience"].notna().sum(),
+        jobs["maximum_experience"].notna().sum(),
+        jobs["education_levels"].str.len().gt(0).sum(),
+        jobs["employment_types"].str.len().gt(0).sum(),
+        jobs["remote_type"].notna().sum(),
+        jobs["skills"].str.len().gt(0).sum()
+    ]
+})
+
+coverage["Coverage"] = (
+    coverage["Usable postings"]
+    .div(len(jobs))
+    .mul(100)
+    .round(1)
+    .astype(str)
+    .add("%")
+)
+
+coverage
+```
+
+The cleaned job-level dataset retains all 1,039 postings. Missing information remains missing rather than being imputed. Salary analysis is limited to the 138 postings with reliable annualized salary information, and remote-work analysis is limited to postings with a clear remote classification.
+
+```{python}
+#| label: output-summary
+
+pd.DataFrame({
+    "Output file": [
+        "data/processed/jobs_clean.parquet",
+        "data/processed/skills_long.parquet"
+    ],
+    "Rows": [
+        len(jobs),
+        len(skills_long)
+    ],
+    "Purpose": [
+        "Job-level analysis",
+        "Skill frequency and skill-gap analysis"
+    ]
+})
+```
