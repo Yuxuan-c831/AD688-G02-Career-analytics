@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -74,6 +74,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -161,9 +164,456 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Content will be added after the project scope is finalized.</p>
+<section id="most-frequently-recorded-skills" class="level2">
+<h2 class="anchored" data-anchor-id="most-frequently-recorded-skills">Most Frequently Recorded Skills</h2>
+<p>This analysis uses the 66 postings in the Business and Management Analyst cohort defined in Data Preparation. Skill counts are calculated once per posting, and percentages use all 66 postings as the denominator.</p>
+<p>The percentages use all selected candidate postings as the denominator. A missing skill list does not establish that a posting requires no skills.</p>
+<div id="224d1920" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-stdout">
+<pre><code>Across 66 selected candidate postings, 64 have at least one recorded skill.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Skill</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Rehabilitation</td>
+<td>35</td>
+<td>53.0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>System Requirements</td>
+<td>31</td>
+<td>47.0%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Management</td>
+<td>25</td>
+<td>37.9%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Operations</td>
+<td>17</td>
+<td>25.8%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Adjudication</td>
+<td>14</td>
+<td>21.2%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Online Assessments</td>
+<td>13</td>
+<td>19.7%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Leadership</td>
+<td>11</td>
+<td>16.7%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Planning</td>
+<td>10</td>
+<td>15.2%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Coordinating</td>
+<td>9</td>
+<td>13.6%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Research</td>
+<td>9</td>
+<td>13.6%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Military Service</td>
+<td>8</td>
+<td>12.1%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Resource Management</td>
+<td>8</td>
+<td>12.1%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="skills-by-category" class="level2">
+<h2 class="anchored" data-anchor-id="skills-by-category">Skills by Category</h2>
+<p>The overall ranking shows which skills were recorded most often across the Business and Management Analyst cohort. The tables below show the most frequently recorded skills within each category supplied by the dataset. A skill is counted once per posting within its category, and each percentage uses all selected postings as the denominator.</p>
+<div id="38e0bb6d" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Skill category</th>
+<th data-quarto-table-cell-role="th">Postings with a recorded skill</th>
+<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Common</td>
+<td>51</td>
+<td>77.3%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Specialized</td>
+<td>60</td>
+<td>90.9%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<section id="common-skills" class="level3 cell-output cell-output-display cell-output-markdown">
+<h3 class="anchored" data-anchor-id="common-skills">Common Skills</h3>
+</section>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Skill</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Management</td>
+<td>25</td>
+<td>37.9%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Operations</td>
+<td>17</td>
+<td>25.8%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Leadership</td>
+<td>11</td>
+<td>16.7%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Planning</td>
+<td>10</td>
+<td>15.2%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Coordinating</td>
+<td>9</td>
+<td>13.6%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<section id="specialized-skills" class="level3 cell-output cell-output-display cell-output-markdown">
+<h3 class="anchored" data-anchor-id="specialized-skills">Specialized Skills</h3>
+</section>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Skill</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Rehabilitation</td>
+<td>35</td>
+<td>53.0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>System Requirements</td>
+<td>31</td>
+<td>47.0%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Adjudication</td>
+<td>14</td>
+<td>21.2%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Online Assessments</td>
+<td>13</td>
+<td>19.7%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Military Service</td>
+<td>8</td>
+<td>12.1%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>A posting can contribute to more than one category. Category shares can therefore add up to more than 100%.</p>
+<section id="analytics-skills-in-the-cohort" class="level3">
+<h3 class="anchored" data-anchor-id="analytics-skills-in-the-cohort">Analytics Skills in the Cohort</h3>
+<p>Data Analysis and Data Quality were each recorded in two of the 66 postings (3.0%), and Power BI was recorded in one (1.5%). These mentions provide some evidence of analytics work within the cohort. For students evaluating a particular role, the original job description can provide more detail about the tools used and the level of proficiency expected.</p>
+</section>
+</section>
+<section id="analysis-related-job-titles" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-related-job-titles">Analysis-Related Job Titles</h2>
+<p>We compare two title-based definitions within the 66-posting Business and Management Analyst cohort. The narrow definition matches titles containing “analytics.” The broader definition also includes “analyst” and “analysis.” The two counts overlap because the broader definition includes the narrow group.</p>
+<div id="597a4e94" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Title screen</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+<th data-quarto-table-cell-role="th">Share of cohort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Analytics only</td>
+<td>0</td>
+<td>0.0%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Analyst, Analysis, or Analytics</td>
+<td>66</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Most frequent titles under the broader definition:</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Job title</th>
+<th data-quarto-table-cell-role="th">Postings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Management Analyst</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Program Analyst</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Management And Program Analyst</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Financial Management Analyst</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Supervisory Management And Program Analyst</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Business Operations Analyst</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Management Analyst - Ces Recent Graduate</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Management Program Analyst</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Supervisory Program Analyst</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Business Analyst</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The title counts describe the roles represented in this cohort. The skill counts above describe qualifications recorded in the postings. Because the cohort was selected using analyst-related titles, the broad title match is expected to be common within this sample.</p>
+</section>
+<section id="skill-gap-and-learning-priorities" class="level2">
+<h2 class="anchored" data-anchor-id="skill-gap-and-learning-priorities">Skill Gap and Learning Priorities</h2>
+<p>The skill counts show which capabilities were recorded in the candidate postings. To turn those results into a learning plan, we compare selected skills with evidence from our coursework and projects.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th>Current evidence</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python and data analysis</td>
+<td>Used Python and PySpark to prepare job-posting data and summarize salary patterns in AD688.</td>
+<td>Build a reproducible analysis of an education dataset and explain the findings in a short report.</td>
+</tr>
+<tr class="even">
+<td>Data visualization</td>
+<td>Created interactive charts with Plotly and presented results in Quarto.</td>
+<td>Use the same analysis to build a dashboard in Tableau or Power BI if that tool appears in the selected postings.</td>
+</tr>
+<tr class="odd">
+<td>Data quality</td>
+<td>Checked missing education and experience fields and reviewed duplicate flags in this project.</td>
+<td>Document validation rules and report how missing or inconsistent records affect the results.</td>
+</tr>
+</tbody>
+</table>
+<section id="personal-skill-assessment" class="level3">
+<h3 class="anchored" data-anchor-id="personal-skill-assessment">Personal Skill Assessment</h3>
+<p>Both team members rated their current skills on a 1–5 scale. We use level 3 as the target for each skill. At this level, a student can complete common tasks independently.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Skill</th>
+<th style="text-align: right;">M1 current level</th>
+<th style="text-align: right;">M2 current level</th>
+<th style="text-align: right;">Target level</th>
+<th style="text-align: right;">Postings</th>
+<th style="text-align: right;">Gap per member</th>
+<th style="text-align: right;">Weighted priority per member</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data Analysis</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2 of 66</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td>Data Quality</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2 of 66</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td>Power BI</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1 of 66</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0152</td>
+</tr>
+</tbody>
+</table>
+<p>The skill gap is the target level minus the current level, with a minimum of zero. Weighted priority is the gap multiplied by the share of the 66 postings that recorded the skill.</p>
+<p>Both members met the project target for Data Analysis and Data Quality based on their self-ratings. Power BI was the only assessed skill below target for both members. A shared practice goal is for each member to independently build a dashboard with a summary chart and a filter using an education dataset.</p>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
