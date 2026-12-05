@@ -2,4 +2,257 @@
 title: "Career Evaluation"
 ---
 
-Content will be added after the project scope is finalized.
+
+## Career Scope and Screening
+
+This evaluation examines data analytics roles in colleges, universities,
+and professional schools (NAICS 6113). A keyword search of job titles
+and descriptions identified 128 candidate records after excluding
+records flagged as duplicates. We review the hiring institution and
+job duties before including a posting in the career sample.
+
+## Minimum Education Requirements
+
+```{python}
+#| echo: false
+
+import pandas as pd
+from IPython.display import display
+
+candidates = pd.read_csv("data/interim/career_candidates_6113_broad.csv")
+
+decision = candidates["review_decision"].fillna("").str.strip().str.lower()
+reviewed_jobs = candidates.loc[decision.eq("include")].copy()
+
+if reviewed_jobs.empty:
+    print("No postings have been marked as included yet.")
+else:
+    education = reviewed_jobs["MIN_EDULEVELS_NAME"].astype("string").str.strip()
+    education = education.replace("", pd.NA)
+
+    summary = (
+        education.fillna("Missing in dataset")
+        .value_counts()
+        .rename_axis("Minimum education")
+        .reset_index(name="Postings")
+    )
+    summary["Share of included postings (%)"] = (
+        100 * summary["Postings"] / len(reviewed_jobs)
+    ).round(1)
+
+    print(f"Included postings: {len(reviewed_jobs)}")
+    print(f"Postings with an education value: {education.notna().sum()}")
+    display(summary)
+```
+
+## Minimum Work Experience
+
+```{python}
+#| echo: false
+
+if reviewed_jobs.empty:
+    print("No postings have been marked as included yet.")
+else:
+    years = pd.to_numeric(
+        reviewed_jobs["MIN_YEARS_EXPERIENCE"], errors="coerce"
+    )
+
+    experience = pd.Series(
+        "Missing or invalid", index=reviewed_jobs.index, dtype="string"
+    )
+    experience.loc[years.eq(0)] = "0 years (recorded)"
+    experience.loc[years.gt(0) & years.lt(3)] = "More than 0, under 3 years"
+    experience.loc[years.ge(3) & years.lt(5)] = "3 to under 5 years"
+    experience.loc[years.ge(5)] = "5 years or more"
+
+    categories = [
+        "0 years (recorded)",
+        "More than 0, under 3 years",
+        "3 to under 5 years",
+        "5 years or more",
+        "Missing or invalid",
+    ]
+
+    summary = (
+        experience.value_counts()
+        .reindex(categories, fill_value=0)
+        .rename_axis("Recorded minimum experience")
+        .reset_index(name="Postings")
+    )
+    summary["Share of included postings (%)"] = (
+        100 * summary["Postings"] / len(reviewed_jobs)
+    ).round(1)
+
+    print(f"Included postings: {len(reviewed_jobs)}")
+    print(f"Postings with a recorded minimum of at least 0 years: {years.ge(0).sum()}")
+    display(summary)
+```
+
+## Education and Experience Together
+
+```{python}
+#| echo: false
+
+if reviewed_jobs.empty:
+    print("No postings are available for this table.")
+else:
+    education_level = (
+        reviewed_jobs["MIN_EDULEVELS_NAME"]
+        .astype("string")
+        .str.strip()
+        .replace("", pd.NA)
+        .fillna("Missing in dataset")
+    )
+
+    years = pd.to_numeric(
+        reviewed_jobs["MIN_YEARS_EXPERIENCE"], errors="coerce"
+    )
+    experience_band = pd.Series("Missing or invalid", index=reviewed_jobs.index)
+    experience_band.loc[years.eq(0)] = "0 years (recorded)"
+    experience_band.loc[years.gt(0) & years.lt(3)] = "More than 0, under 3 years"
+    experience_band.loc[years.ge(3)] = "3 years or more"
+
+    table = pd.crosstab(
+        education_level,
+        experience_band,
+        rownames=["Recorded minimum education"],
+        colnames=["Recorded minimum experience"],
+        margins=True,
+        margins_name="Total",
+    )
+
+    display(table)
+```
+
+This table summarizes recorded education and experience fields for the
+128 keyword-matched candidate postings. The screening may capture
+employers and roles outside higher education analytics, so the results
+describe the candidate sample.
+
+## Findings and Career Implications
+
+Of the 128 candidate postings, 77 (60.2%) had a recorded minimum
+experience of zero years, and 37 (28.9%) had missing or invalid
+experience values. A high school diploma or equivalent was the most
+common recorded minimum education level (63 postings), followed by a
+bachelor's degree (22 postings). Education was missing for 20 postings.
+
+Among the 77 postings with zero years of recorded experience, 54 also
+listed a high school diploma or equivalent, while four listed a
+bachelor's degree. These counts describe the keyword-screened sample,
+which includes some employers and roles outside higher education
+analytics. Job seekers can use the sample to identify roles worth
+reviewing and then check the employer, duties, and qualifications in
+the original posting.
+
+## Limitations
+
+The evaluation is based on 128 postings identified through a keyword
+search. Broad terms such as “analyst” can capture roles outside higher
+education analytics, while relevant roles with different titles or
+descriptions may be missed.
+
+Minimum education was missing for 20 postings, and minimum experience
+was missing or invalid for 37. A recorded value of zero years should
+be checked against the original posting before treating a role as open
+to applicants without prior experience. The results therefore describe
+the candidate sample and should be interpreted as exploratory.
+
+## Sensitivity to Screening Rules
+
+The broad keyword screen uses both job titles and descriptions. To see
+how the screening rule affects the results, we compare the full
+candidate sample with the subset matched by job title. We also report
+how many candidates were added by searching job descriptions.
+
+```{python}
+#| echo: false
+
+# Read the match flags consistently whether the CSV stores them
+# as Boolean values or text.
+title_match = (
+    reviewed_jobs["matched_title"]
+    .astype("string").str.strip().str.lower().eq("true").fillna(False)
+)
+description_match = (
+    reviewed_jobs["matched_description"]
+    .astype("string").str.strip().str.lower().eq("true").fillna(False)
+)
+
+screening_counts = pd.DataFrame({
+    "Match source": [
+        "Title only",
+        "Description only",
+        "Both title and description",
+        "Neither or missing match flags",
+    ],
+    "Postings": [
+        (title_match & ~description_match).sum(),
+        (~title_match & description_match).sum(),
+        (title_match & description_match).sum(),
+        (~title_match & ~description_match).sum(),
+    ],
+})
+
+display(screening_counts)
+```
+
+### Comparison of Education and Experience
+
+The title-matched subset includes postings that matched both fields.
+The description-only subset shows what the broader search added.
+Percentages use the number of postings in each group as the denominator.
+
+```{python}
+#| echo: false
+
+def summarize_screening_group(label, postings):
+    education = (
+        postings["MIN_EDULEVELS_NAME"]
+        .astype("string").str.strip().replace("", pd.NA)
+    )
+    experience = pd.to_numeric(
+        postings["MIN_YEARS_EXPERIENCE"], errors="coerce"
+    )
+
+    return {
+        "Screening group": label,
+        "Postings": len(postings),
+        "Bachelor's degree recorded": education.eq("Bachelor's degree").sum(),
+        "Education missing": education.isna().sum(),
+        "Zero years recorded": experience.eq(0).sum(),
+        "Experience missing or invalid": (~experience.ge(0)).sum(),
+    }
+
+comparison = pd.DataFrame([
+    summarize_screening_group("All candidates", reviewed_jobs),
+    summarize_screening_group("Title matched", reviewed_jobs.loc[title_match]),
+    summarize_screening_group(
+        "Description only", reviewed_jobs.loc[~title_match & description_match]
+    ),
+])
+
+denominator = comparison["Postings"].where(comparison["Postings"].gt(0))
+comparison["Zero years recorded (%)"] = (
+    100 * comparison["Zero years recorded"] / denominator
+).round(1)
+comparison["Experience missing or invalid (%)"] = (
+    100 * comparison["Experience missing or invalid"] / denominator
+).round(1)
+
+display(comparison.fillna("N/A"))
+```
+
+This comparison shows how the reported qualifications change when the
+screening rule changes. Both groups may contain postings outside higher
+education analytics. The results describe recorded qualifications in the
+candidate sample.
+
+The broader screen added 44 postings that matched the job description
+alone. Zero years of minimum experience was recorded for 66 of the
+84 title-matched postings (78.6%) and 11 of the 44 description-only
+postings (25.0%). Experience was missing or invalid for 16.7% of
+the title-matched postings and 52.3% of the description-only postings.
+The difference in data coverage limits what we can conclude about
+entry-level accessibility from these two groups.
+
