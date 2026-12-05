@@ -424,3 +424,112 @@ pd.DataFrame({
     ]
 })
 ```
+
+
+## Target Career Cohort
+
+The project focuses on the Business and Management Analyst career pathway within NAICS 6113. The target cohort is selected from standardized job titles. It includes management analysts, program analysts, business analysts, and closely related title variants. Behavior analysts and nurse risk management analysts are excluded because they represent different career pathways.
+
+```{python}
+#| label: create-target-career-cohort
+
+jobs_for_cohort = pd.read_parquet(
+    "data/processed/jobs_clean.parquet"
+)
+
+skills_for_cohort = pd.read_parquet(
+    "data/processed/skills_long.parquet"
+)
+
+titles = (
+    jobs_for_cohort["title_clean"]
+    .astype("string")
+    .str.strip()
+)
+
+target_pattern = (
+    r"\b(?:management and program analyst|"
+    r"management analyst|"
+    r"program analyst|"
+    r"business operations analyst|"
+    r"business analyst)\b"
+)
+
+exclusion_pattern = (
+    r"\b(?:behavior analyst|"
+    r"nurse risk management analyst)\b"
+)
+
+target_mask = titles.str.contains(
+    target_pattern,
+    case=False,
+    na=False
+)
+
+exclusion_mask = titles.str.contains(
+    exclusion_pattern,
+    case=False,
+    na=False
+)
+
+target_jobs = (
+    jobs_for_cohort.loc[
+        target_mask & ~exclusion_mask
+    ]
+    .copy()
+)
+
+target_jobs["career_pathway"] = (
+    "Business and Management Analyst"
+)
+
+target_skills = (
+    skills_for_cohort.loc[
+        skills_for_cohort["job_id"].isin(
+            target_jobs["job_id"]
+        )
+    ]
+    .drop_duplicates(
+        subset=[
+            "job_id",
+            "skill",
+            "skill_category"
+        ]
+    )
+    .copy()
+)
+
+assert len(target_jobs) == 66
+assert target_jobs["job_id"].nunique() == 66
+
+target_jobs.to_parquet(
+    "data/processed/target_analyst_jobs.parquet",
+    index=False
+)
+
+target_skills.to_parquet(
+    "data/processed/target_analyst_skills.parquet",
+    index=False
+)
+
+cohort_summary = pd.DataFrame({
+    "Measure": [
+        "Full NAICS 6113 sample",
+        "Target career postings",
+        "Target share of industry sample",
+        "Target postings with listed skills",
+        "Target skill records"
+    ],
+    "Value": [
+        f"{len(jobs_for_cohort):,}",
+        f"{len(target_jobs):,}",
+        f"{len(target_jobs) / len(jobs_for_cohort):.1%}",
+        f"{target_skills['job_id'].nunique():,}",
+        f"{len(target_skills):,}"
+    ]
+})
+
+cohort_summary
+```
+
+The resulting cohort contains 66 postings, representing 6.4% of the full NAICS 6113 sample. The limited cohort size reflects the availability of career-related postings within this industry. The same target cohort is used in the skill-gap, career-evaluation, and recommendation analyses.

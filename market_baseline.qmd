@@ -8,7 +8,7 @@ format:
 
 ## Market Overview
 
-This page describes the overall structure of the 1,039 job postings in the NAICS 6113 sample. The analysis focuses on occupation demand, listed locations, compensation, qualifications, employment type and work arrangement.
+This page describes the overall structure of the 1,039 job postings in the NAICS 6113 sample. The analysis focuses on occupation demand, listed locations, compensation, qualifications, employment type and work arrangement. Later analyses focus on a 66-posting Business and Management Analyst career cohort within this industry.
 
 The postings range from January 2 to September 29, 2026. Because 640 postings were dated in June, monthly counts may reflect the data collection process or batch posting activity. They are therefore treated as sample coverage rather than evidence of a market-wide hiring trend.
 
@@ -210,75 +210,6 @@ plt.show()
 ```
 
 Valid annualized salaries are concentrated mainly between approximately $35,000 and $60,000. The median salary is $52,000 while the middle 50% ranges from $37,440 to $85,249. A smaller number of higher-paying positions extends the distribution to approximately $166,400. Because valid salary information is available for only 13.3% of the sample, these results describe postings with disclosed and successfully normalized salaries rather than the entire NAICS 6113 market.
-
-
-## Salary and Experience Requirements
-
-The following comparison uses postings that contain both a valid annualized salary and a minimum experience requirement. Experience groups are used to make the salary distributions easier to compare.
-
-```{python}
-#| label: fig-salary-experience
-#| fig-cap: "Annualized salary by minimum experience requirement. Group labels report the number of postings with both valid salary and experience information."
-#| fig-width: 9
-#| fig-height: 5.5
-
-salary_experience = jobs.loc[
-    jobs["annual_salary"].notna()
-    & jobs["minimum_experience"].notna(),
-    ["annual_salary", "minimum_experience"]
-].copy()
-
-salary_experience["experience_group"] = pd.cut(
-    salary_experience["minimum_experience"],
-    bins=[-0.01, 0, 1, 2, float("inf")],
-    labels=["0 years", "1 year", "2 years", "3+ years"]
-)
-
-group_order = ["0 years", "1 year", "2 years", "3+ years"]
-group_data = []
-group_labels = []
-
-for group in group_order:
-    values = salary_experience.loc[
-        salary_experience["experience_group"] == group,
-        "annual_salary"
-    ]
-
-    if len(values) > 0:
-        group_data.append(values)
-        group_labels.append(f"{group}\n(n={len(values)})")
-
-fig, ax = plt.subplots(figsize=(9, 5.5))
-
-boxplot = ax.boxplot(
-    group_data,
-    tick_labels=group_labels,
-    patch_artist=True,
-    showfliers=True,
-    medianprops={
-        "color": "#D95F02",
-        "linewidth": 2
-    }
-)
-
-for box in boxplot["boxes"]:
-    box.set_facecolor("#2A7F86")
-    box.set_alpha(0.75)
-
-ax.set_title("Annualized Salary by Minimum Experience Requirement")
-ax.set_xlabel("Minimum experience requirement")
-ax.set_ylabel("Annualized salary")
-ax.yaxis.set_major_formatter(
-    FuncFormatter(lambda value, position: f"${value / 1000:.0f}k")
-)
-ax.grid(axis="y", alpha=0.2)
-ax.spines[["top", "right"]].set_visible(False)
-
-plt.tight_layout()
-plt.show()
-```
-
-Only 69 postings contain both a valid annualized salary and a minimum experience requirement. Among them, 54 list no required experience and have a median salary of approximately $39,000. The 3+ years group has a higher median salary of approximately $64,000, although it contains only 10 postings. The one-year and two-year groups are too small for reliable comparison. Therefore, this figure suggests that positions requiring more experience may offer higher salaries but the limited and uneven sample does not support a general conclusion for the entire NAICS 6113 market.
 
 
 ## Education and Experience Expectations
@@ -560,6 +491,54 @@ plt.show()
 ```
 
 Work-arrangement information is incomplete across every employment type with unclassified shares ranging from 44% for contract positions to 77% for full-time positions. Among the available classifications, contract work stands out because 32% of contract postings are identified as remote compared with approximately 5% to 10% for the other employment types. Temporary positions have the highest hybrid share at 20%, while internships have the highest on-site share at 27%. These patterns suggest that flexible work arrangements may be more common in contract and temporary employment while internships are more likely to require an on-site presence. However, the high level of unclassified information means that these results shouldn't be representative of all NAICS 6113 positions.
+
+
+## Target Career Cohort
+
+The five figures above describe the full NAICS 6113 industry sample of 1,039 postings. A broader analyst-title search identified 94 postings. The final Business and Management Analyst cohort contains 66 postings, or 6.4% of the industry sample. As described in Data Preparation, the final selection includes management, program and business analyst titles while excluding analyst roles in different career pathways.
+
+```{python}
+#| label: target-career-titles
+#| fig-cap: "Most frequent job titles among the 66 Business and Management Analyst postings in NAICS 6113. Capitalization variants are combined."
+#| fig-width: 10
+#| fig-height: 5.5
+
+target_jobs = pd.read_parquet(
+    "data/processed/target_analyst_jobs.parquet"
+)
+
+target_title_counts = (
+    target_jobs["title_clean"]
+    .astype("string")
+    .str.strip()
+    .str.casefold()
+    .str.title()
+    .value_counts()
+    .head(8)
+    .sort_values()
+)
+
+fig, ax = plt.subplots(figsize=(10, 5.5))
+
+bars = ax.barh(
+    target_title_counts.index,
+    target_title_counts.values,
+    color="#2A7F86"
+)
+
+ax.bar_label(bars, padding=4)
+ax.set_title("Most Common Target Career Titles")
+ax.set_xlabel("Number of target postings")
+ax.set_ylabel("")
+ax.set_xlim(0, target_title_counts.max() * 1.2)
+ax.grid(axis="x", alpha=0.2)
+ax.spines[["top", "right", "left"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+This figure describes job titles within the selected 66-posting career cohort, rather than the full 1,039-posting industry sample. The Skill Gap, Career Evaluation and Recommendations pages use this same target cohort. The limited cohort size reflects the available career-related postings within NAICS 6113.
 
 
 ## What the Market Baseline Means
