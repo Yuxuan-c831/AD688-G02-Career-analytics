@@ -137,21 +137,28 @@
     "href": "introduction.html",
     "title": "Introduction",
     "section": "",
-    "text": "This project explores data analytics careers in colleges, universities, and professional schools (NAICS 6113). We focus on how job postings can help students understand the education, experience, and skills associated with analytics work in higher education."
+    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
   },
   {
     "objectID": "introduction.html#research-purpose",
     "href": "introduction.html#research-purpose",
     "title": "Introduction",
     "section": "",
-    "text": "This project explores data analytics careers in colleges, universities, and professional schools (NAICS 6113). We focus on how job postings can help students understand the education, experience, and skills associated with analytics work in higher education."
+    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
   },
   {
     "objectID": "introduction.html#research-questions",
     "href": "introduction.html#research-questions",
     "title": "Introduction",
     "section": "Research Questions",
-    "text": "Research Questions\n\nWhat does the dataset show about the broader job market in NAICS 6113?\nWhat education and experience requirements are recorded for postings identified through an analytics keyword screen?\nWhich skills appear in the selected postings, and how do screening choices and missing information affect our interpretation?\nData Scope and Analytical Approach\n\nOur starting dataset contains 1,039 job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). The Market Baseline uses this industry dataset to describe the broader job market. See the Data Preparation page for the cleaning steps and the sample used for each analysis.\nFor the Career Evaluation, we searched job titles and descriptions for analytics-related terms. After excluding records flagged as duplicates, the screen identified 128 candidates. We use this sample to summarize recorded education and experience requirements and to compare postings matched by title with those matched only by description.\nThe 128 records are keyword matches. Some postings may fall outside higher education analytics, and some qualification fields are missing. We therefore interpret the results as an exploratory description of the screened postings."
+    "text": "Research Questions\n\nWhat does the dataset show about the broader job market in NAICS 6113?\nWhat education and experience are recorded for the selected Business and Management Analyst postings?\nWhich skills appear in the selected postings, and how do the team members’ self-ratings compare with the project’s proficiency targets?"
+  },
+  {
+    "objectID": "introduction.html#data-scope-and-analytical-approach",
+    "href": "introduction.html#data-scope-and-analytical-approach",
+    "title": "Introduction",
+    "section": "Data Scope and Analytical Approach",
+    "text": "Data Scope and Analytical Approach\nThe starting dataset contains 1,039 postings labeled NAICS 6113. The Market Baseline provides context for the broader industry sample.\nFollowing the title-based rules described in Data Preparation, we identified 66 unique postings for the Business and Management Analyst pathway. The cohort includes roles such as Management Analyst, Program Analyst, and Business Analyst. The Career Evaluation summarizes education and experience for this cohort, and the Skill Gap Analysis uses the same 66 postings to examine recorded skills.\nThe findings describe this title-screened cohort. Job titles can capture roles with different duties, and some postings lack qualification or skill information."
   },
   {
     "objectID": "introduction.html#research-background",
@@ -235,55 +242,48 @@
     "href": "career_evaluation.html",
     "title": "Career Evaluation",
     "section": "",
-    "text": "This evaluation examines data analytics roles in colleges, universities, and professional schools (NAICS 6113). A keyword search of job titles and descriptions identified 128 candidate records after excluding records flagged as duplicates. We review the hiring institution and job duties before including a posting in the career sample."
+    "text": "This evaluation describes the 66 postings in the Business and Management Analyst cohort within NAICS 6113. The cohort is defined on the Data Preparation page and is also used in the Skill Gap Analysis."
   },
   {
-    "objectID": "career_evaluation.html#career-scope-and-screening",
-    "href": "career_evaluation.html#career-scope-and-screening",
+    "objectID": "career_evaluation.html#career-scope",
+    "href": "career_evaluation.html#career-scope",
     "title": "Career Evaluation",
     "section": "",
-    "text": "This evaluation examines data analytics roles in colleges, universities, and professional schools (NAICS 6113). A keyword search of job titles and descriptions identified 128 candidate records after excluding records flagged as duplicates. We review the hiring institution and job duties before including a posting in the career sample."
+    "text": "This evaluation describes the 66 postings in the Business and Management Analyst cohort within NAICS 6113. The cohort is defined on the Data Preparation page and is also used in the Skill Gap Analysis."
   },
   {
-    "objectID": "career_evaluation.html#minimum-education-requirements",
-    "href": "career_evaluation.html#minimum-education-requirements",
+    "objectID": "career_evaluation.html#recorded-education-levels",
+    "href": "career_evaluation.html#recorded-education-levels",
     "title": "Career Evaluation",
-    "section": "Minimum Education Requirements",
-    "text": "Minimum Education Requirements\n\n\nIncluded postings: 128\nPostings with an education value: 108\n\n\n\n\n\n\n\n\n\nMinimum education\nPostings\nShare of included postings (%)\n\n\n\n\n0\nHigh school diploma or equivalent\n63\n49.2\n\n\n1\nBachelor's degree\n22\n17.2\n\n\n2\nMissing in dataset\n20\n15.6\n\n\n3\nAssociate's degree\n15\n11.7\n\n\n4\nMaster's degree\n4\n3.1\n\n\n5\nPostsecondary nondegree award\n3\n2.3\n\n\n6\nDoctoral or professional degree\n1\n0.8"
+    "section": "Recorded Education Levels",
+    "text": "Recorded Education Levels\nA posting may have more than one education label. Each label is counted once per posting, and shares use the full cohort as the denominator. Shares across labels may add up to more than 100%.\n\n\nPostings with at least one education label: 59 of 66\n\n\n\n\n\n\n\n\n\nEducation level\nPostings\nShare of cohort\n\n\n\n\n0\nHigh school diploma or equivalent\n50\n75.8%\n\n\n1\nBachelor's degree\n8\n12.1%\n\n\n2\nAssociate's degree\n5\n7.6%\n\n\n3\nDoctoral or professional degree\n3\n4.5%\n\n\n4\nMaster's degree\n1\n1.5%\n\n\n5\nPostsecondary nondegree award\n1\n1.5%"
   },
   {
-    "objectID": "career_evaluation.html#minimum-work-experience",
-    "href": "career_evaluation.html#minimum-work-experience",
+    "objectID": "career_evaluation.html#recorded-minimum-work-experience",
+    "href": "career_evaluation.html#recorded-minimum-work-experience",
     "title": "Career Evaluation",
-    "section": "Minimum Work Experience",
-    "text": "Minimum Work Experience\n\n\nIncluded postings: 128\nPostings with a recorded minimum of at least 0 years: 91\n\n\n\n\n\n\n\n\n\nRecorded minimum experience\nPostings\nShare of included postings (%)\n\n\n\n\n0\n0 years (recorded)\n77\n60.2\n\n\n1\nMore than 0, under 3 years\n8\n6.2\n\n\n2\n3 to under 5 years\n2\n1.6\n\n\n3\n5 years or more\n4\n3.1\n\n\n4\nMissing or invalid\n37\n28.9"
+    "section": "Recorded Minimum Work Experience",
+    "text": "Recorded Minimum Work Experience\n\n\nPostings with a valid minimum experience value: 59 of 66\n\n\n\n\n\n\n\n\n\nRecorded minimum experience\nPostings\nShare of cohort\n\n\n\n\n0\n0 years (recorded)\n59\n89.4%\n\n\n1\nMore than 0, under 3 years\n0\n0.0%\n\n\n2\n3 to under 5 years\n0\n0.0%\n\n\n3\n5 years or more\n0\n0.0%\n\n\n4\nMissing or invalid\n7\n10.6%\n\n\n\n\n\n\n\nA recorded minimum of zero years should be checked against the original posting before treating the role as open to applicants without prior experience."
   },
   {
-    "objectID": "career_evaluation.html#education-and-experience-together",
-    "href": "career_evaluation.html#education-and-experience-together",
+    "objectID": "career_evaluation.html#qualification-data-coverage",
+    "href": "career_evaluation.html#qualification-data-coverage",
     "title": "Career Evaluation",
-    "section": "Education and Experience Together",
-    "text": "Education and Experience Together\n\n\n\n\n\n\n\n\nRecorded minimum experience\n0 years (recorded)\n3 years or more\nMissing or invalid\nMore than 0, under 3 years\nTotal\n\n\nRecorded minimum education\n\n\n\n\n\n\n\n\n\nAssociate's degree\n8\n2\n4\n1\n15\n\n\nBachelor's degree\n4\n1\n16\n1\n22\n\n\nDoctoral or professional degree\n1\n0\n0\n0\n1\n\n\nHigh school diploma or equivalent\n54\n1\n5\n3\n63\n\n\nMaster's degree\n3\n0\n0\n1\n4\n\n\nMissing in dataset\n5\n2\n11\n2\n20\n\n\nPostsecondary nondegree award\n2\n0\n1\n0\n3\n\n\nTotal\n77\n6\n37\n8\n128\n\n\n\n\n\n\n\nThis table summarizes recorded education and experience fields for the 128 keyword-matched candidate postings. The screening may capture employers and roles outside higher education analytics, so the results describe the candidate sample."
+    "section": "Qualification Data Coverage",
+    "text": "Qualification Data Coverage\nWe report how many postings have usable education and experience information. Percentages use all 66 postings as the denominator.\n\n\n\n\n\n\n\n\n\nAvailable fields\nPostings\nShare of cohort\n\n\n\n\n0\nAt least one education label\n59\n89.4%\n\n\n1\nValid minimum experience\n59\n89.4%\n\n\n2\nValid maximum experience\n59\n89.4%\n\n\n3\nEducation and valid minimum experience\n56\n84.8%\n\n\n\n\n\n\n\nThe last row shows how many postings can support a joint comparison of education labels and minimum experience. Education labels may describe several qualifications for the same posting."
   },
   {
     "objectID": "career_evaluation.html#findings-and-career-implications",
     "href": "career_evaluation.html#findings-and-career-implications",
     "title": "Career Evaluation",
     "section": "Findings and Career Implications",
-    "text": "Findings and Career Implications\nOf the 128 candidate postings, 77 (60.2%) had a recorded minimum experience of zero years, and 37 (28.9%) had missing or invalid experience values. A high school diploma or equivalent was the most common recorded minimum education level (63 postings), followed by a bachelor’s degree (22 postings). Education was missing for 20 postings.\nAmong the 77 postings with zero years of recorded experience, 54 also listed a high school diploma or equivalent, while four listed a bachelor’s degree. These counts describe the keyword-screened sample, which includes some employers and roles outside higher education analytics. Job seekers can use the sample to identify roles worth reviewing and then check the employer, duties, and qualifications in the original posting."
+    "text": "Findings and Career Implications\n\n\n\nThe most frequently recorded education label was High school diploma or equivalent, appearing in 50 of 66 postings (75.8%).\nThe largest recorded minimum-experience group or groups were 0 years (recorded), with 59 posting(s) per group.\n56 of 66 postings had both an education label and a valid minimum-experience value.\n\n\n\nFor students exploring business and management analyst roles, these results can help identify which qualifications to check first. Before applying, students should read the original posting to distinguish required and preferred qualifications and confirm whether prior experience is expected."
   },
   {
     "objectID": "career_evaluation.html#limitations",
     "href": "career_evaluation.html#limitations",
     "title": "Career Evaluation",
     "section": "Limitations",
-    "text": "Limitations\nThe evaluation is based on 128 postings identified through a keyword search. Broad terms such as “analyst” can capture roles outside higher education analytics, while relevant roles with different titles or descriptions may be missed.\nMinimum education was missing for 20 postings, and minimum experience was missing or invalid for 37. A recorded value of zero years should be checked against the original posting before treating a role as open to applicants without prior experience. The results therefore describe the candidate sample and should be interpreted as exploratory."
-  },
-  {
-    "objectID": "career_evaluation.html#sensitivity-to-screening-rules",
-    "href": "career_evaluation.html#sensitivity-to-screening-rules",
-    "title": "Career Evaluation",
-    "section": "Sensitivity to Screening Rules",
-    "text": "Sensitivity to Screening Rules\nThe broad keyword screen uses both job titles and descriptions. To see how the screening rule affects the results, we compare the full candidate sample with the subset matched by job title. We also report how many candidates were added by searching job descriptions.\n\n\n\n\n\n\n\n\n\nMatch source\nPostings\n\n\n\n\n0\nTitle only\n51\n\n\n1\nDescription only\n44\n\n\n2\nBoth title and description\n33\n\n\n3\nNeither or missing match flags\n0\n\n\n\n\n\n\n\n\nComparison of Education and Experience\nThe title-matched subset includes postings that matched both fields. The description-only subset shows what the broader search added. Percentages use the number of postings in each group as the denominator.\n\n\n\n\n\n\n\n\n\nScreening group\nPostings\nBachelor's degree recorded\nEducation missing\nZero years recorded\nExperience missing or invalid\nZero years recorded (%)\nExperience missing or invalid (%)\n\n\n\n\n0\nAll candidates\n128\n22\n20\n77\n37\n60.2\n28.9\n\n\n1\nTitle matched\n84\n7\n10\n66\n14\n78.6\n16.7\n\n\n2\nDescription only\n44\n15\n10\n11\n23\n25.0\n52.3\n\n\n\n\n\n\n\nThis comparison shows how the reported qualifications change when the screening rule changes. Both groups may contain postings outside higher education analytics. The results describe recorded qualifications in the candidate sample.\nThe broader screen added 44 postings that matched the job description alone. Zero years of minimum experience was recorded for 66 of the 84 title-matched postings (78.6%) and 11 of the 44 description-only postings (25.0%). Experience was missing or invalid for 16.7% of the title-matched postings and 52.3% of the description-only postings. The difference in data coverage limits what we can conclude about entry-level accessibility from these two groups."
+    "text": "Limitations\nThe cohort was selected using job titles, so roles with similar duties under different titles may be missing. Education labels can include multiple qualifications for one posting, and recorded experience values may omit details from the job description. The results describe this 66-posting cohort."
   }
 ]
