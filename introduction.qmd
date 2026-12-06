@@ -40,6 +40,8 @@ qualification or skill information.
 
 ## Research Background
 
+Previous research has used online job postings to identify and compare skill requirements and data analytics jobs, with decision-making and organizational analytical skills being the most important [@verma2019skills]. We will use a similar methodology in our subsequent Career Evaluation and Skill Gap Analysis to summarize the skills recorded by our team of business and management analysts.
+
 Research universities can contribute to regional economic activity
 [@lendel2010impact]. Within higher education, analytics work can support
 decisions about enrollment, student retention, program evaluation, and
@@ -69,12 +71,18 @@ into specific roles and employers.
 ## Analytics in Higher Education
 
 Colleges and universities make decisions about which programs to offer,
-how to support students, and where to allocate resources. Data analysts
-can help answer questions such as: Which programs are seeing changes in
-enrollment? At what point do students tend to leave a program? How do
-participation and completion rates vary across student groups? Answering
-these questions can involve combining records from different systems,
-checking data quality, and explaining the results to decision-makers.
+how to support students, and where to allocate resources. Daniel, the reasearcher in 
+@daniel2015highered discusses how big data and predictive analytics
+can help institutions improve student learning outcomes, monitor
+academic program quality, identify students at risk of dropping out,
+and support efforts to increase graduation rates.
+
+Data analysts can help answer practical questions about these goals.
+Which programs are seeing changes in enrollment? At what point do
+students tend to leave a program? How do participation and completion
+rates vary across student groups? Answering these questions can involve
+combining records from different systems, checking data quality, and
+explaining the results to decision-makers.
 
 For students exploring this career path, the work can take several forms.
 An institutional research role might analyze enrollment and graduation
