@@ -1,0 +1,223 @@
+---
+title: "Final Analysis: Career Search Priorities"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+---
+
+## Question and Scope
+
+Which job titles should a student search first when exploring Business and Management Analyst roles within NAICS 6113?
+
+This analysis uses the 66 title-selected postings described in [Data Preparation](data_preparation.qmd). It compares four frequently occurring, specific job titles. Other titles remain part of the 66-posting career cohort but are not ranked here because each has fewer postings. The score is a **search priority**, not a measure of job quality, hiring probability, or personal eligibility.
+
+## How the Score Works
+
+Each title receives a score from 0 to 100 using three factors:
+
+- **Posting volume (40%):** the title's posting count divided by the largest count among the four titles.
+- **Recorded lower experience threshold (40%):** the share of postings with a *valid recorded minimum* of 0–2 years, among postings with a valid minimum.
+- **Qualification information coverage (20%):** the share of postings with both an education label and a valid minimum-experience value.
+
+Volume matters because students need roles they can find. The experience measure helps identify titles whose *recorded requirements* may be more approachable to someone early in a career. Information coverage matters because a title is harder to assess when qualification fields are missing. These weights express a student search preference; they were not estimated from hiring outcomes.
+
+A recorded minimum of zero years does **not** prove that a posting accepts applicants without experience. Missing experience values are excluded from the middle factor and examined separately below. The score does not use salary because valid salary information is sparse in the wider industry sample and the industry median does not describe this 66-posting cohort.
+
+```{python}
+#| label: career-priority-scorecard
+
+import numpy as np
+import pandas as pd
+from IPython.display import Markdown, display
+
+jobs = pd.read_parquet("data/processed/target_analyst_jobs.parquet")
+
+assert jobs["job_id"].nunique() == 66
+assert len(jobs) == 66
+
+role_names = {
+    "management analyst": "Management Analyst",
+    "program analyst": "Program Analyst",
+    "management and program analyst": "Management and Program Analyst",
+    "financial management analyst": "Financial Management Analyst",
+}
+
+jobs["role_key"] = (
+    jobs["title_clean"]
+    .astype("string")
+    .str.strip()
+    .str.replace(r"\s+", " ", regex=True)
+    .str.casefold()
+)
+
+selected = jobs.loc[jobs["role_key"].isin(role_names)].copy()
+selected["Role"] = selected["role_key"].map(role_names)
+
+years = pd.to_numeric(selected["minimum_experience"], errors="coerce")
+selected["valid_experience"] = years.ge(0) & np.isfinite(years)
+selected["recorded_0_to_2_years"] = (
+    selected["valid_experience"] & years.le(2)
+)
+
+def has_education(value):
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return len(value) > 0
+    if isinstance(value, str):
+        return value.strip() not in {"", "[]", "None"}
+    return False
+
+selected["has_education"] = selected["education_levels"].map(has_education)
+selected["both_fields"] = (
+    selected["valid_experience"] & selected["has_education"]
+)
+
+rows = []
+for role in role_names.values():
+    group = selected.loc[selected["Role"].eq(role)]
+    if group.empty:
+        continue
+
+    n = len(group)
+    known = int(group["valid_experience"].sum())
+    lower_threshold = int(group["recorded_0_to_2_years"].sum())
+
+    rows.append({
+        "Role": role,
+        "Postings": n,
+        "Experience known": known,
+        "Recorded 0–2 years": lower_threshold,
+        "Both fields known": int(group["both_fields"].sum()),
+        "Experience missing": n - known,
+    })
+
+summary = pd.DataFrame(rows)
+assert not summary.empty
+
+summary["Volume factor"] = (
+    summary["Postings"] / summary["Postings"].max()
+)
+
+summary["Experience factor"] = (
+    summary["Recorded 0–2 years"]
+    / summary["Experience known"].replace(0, np.nan)
+)
+
+summary["Coverage factor"] = (
+    summary["Both fields known"] / summary["Postings"]
+)
+
+summary["Main score"] = 100 * (
+    0.40 * summary["Volume factor"]
+    + 0.40 * summary["Experience factor"]
+    + 0.20 * summary["Coverage factor"]
+)
+
+result = summary[
+    [
+        "Role", "Postings", "Experience known",
+        "Recorded 0–2 years", "Both fields known",
+        "Experience factor", "Coverage factor", "Main score",
+    ]
+].sort_values("Main score", ascending=False).copy()
+
+result["Experience factor"] = result["Experience factor"].map(
+    lambda x: f"{x:.1%}" if pd.notna(x) else "No data"
+)
+result["Coverage factor"] = result["Coverage factor"].map(
+    lambda x: f"{x:.1%}"
+)
+result["Main score"] = result["Main score"].round(1)
+
+display(result)
+print(
+    f"These four titles cover {len(selected)} of "
+    f"the 66 target postings."
+)
+```
+
+## Checking Whether the Ranking Is Reliable
+
+The main score is a decision aid, not a predictive model. We evaluate it in two ways. First, we shift weight toward posting volume or toward recorded experience requirements. Second, we calculate bounds for missing experience: the conservative scenario treats all missing minimums as above two years; the optimistic scenario treats them as 0–2 years. Neither assumption is claimed to be true.
+
+If the leading title changes, the recommendation should present several titles as search options rather than claim that one is clearly best. The table above also shows how many experience records support each comparison.
+
+```{python}
+#| label: career-priority-sensitivity
+
+summary["Conservative experience factor"] = (
+    summary["Recorded 0–2 years"] / summary["Postings"]
+)
+
+summary["Optimistic experience factor"] = (
+    (summary["Recorded 0–2 years"] + summary["Experience missing"])
+    / summary["Postings"]
+)
+
+scenarios = {
+    "Main weights (40/40/20)": (
+        0.40, 0.40, 0.20, "Experience factor"
+    ),
+    "More weight on volume (60/20/20)": (
+        0.60, 0.20, 0.20, "Experience factor"
+    ),
+    "More weight on experience (20/60/20)": (
+        0.20, 0.60, 0.20, "Experience factor"
+    ),
+    "Missing experience: conservative": (
+        0.40, 0.40, 0.20, "Conservative experience factor"
+    ),
+    "Missing experience: optimistic": (
+        0.40, 0.40, 0.20, "Optimistic experience factor"
+    ),
+}
+
+checks = []
+for name, (w_volume, w_experience, w_coverage, experience_column) in scenarios.items():
+    comparison = summary[["Role"]].copy()
+    comparison["Score"] = 100 * (
+        w_volume * summary["Volume factor"]
+        + w_experience * summary[experience_column]
+        + w_coverage * summary["Coverage factor"]
+    )
+
+    comparison = comparison.dropna(subset=["Score"])
+    comparison = comparison.sort_values(
+        ["Score", "Role"], ascending=[False, True]
+    )
+
+    checks.append({
+        "Scenario": name,
+        "Highest-ranked title": (
+            comparison.iloc[0]["Role"]
+            if not comparison.empty else "Insufficient data"
+        ),
+        "Complete ranking": (
+            " > ".join(comparison["Role"])
+            if not comparison.empty else "Insufficient data"
+        ),
+    })
+
+checks = pd.DataFrame(checks)
+display(checks)
+
+leaders = checks["Highest-ranked title"].unique()
+
+if len(leaders) == 1:
+    display(Markdown(
+        f"**Interpretation:** {leaders[0]} ranks first under all five "
+        "specified scenarios. This is evidence that the *search priority* "
+        "is stable under these checks, not evidence of better hiring outcomes."
+    ))
+else:
+    display(Markdown(
+        "**Interpretation:** The first-ranked title changes when the "
+        "weights or missing-experience assumptions change. Students should "
+        "search across the leading titles and inspect individual postings "
+        "instead of relying on a single winner."
+    ))
+```
+
+## What a Student Can Use
+
+Students can use the ranked titles as search terms, then read individual postings to check actual duties, education requirements, experience and skills. The ranking describes only this small, title-selected NAICS 6113 sample. It does not establish that one title pays more, offers better work or is easier to obtain. In particular, roles with missing qualification fields and titles supported by few experience records require closer review.
