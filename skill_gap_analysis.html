@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2a621649f18dab13f8ac96be97a78448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-282ac8af36b3f548ab30b1d252faf5ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -168,241 +168,205 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="most-frequently-recorded-skills">Most Frequently Recorded Skills</h2>
 <p>This analysis uses the 66 postings in the Business and Management Analyst cohort defined in Data Preparation. Skill counts are calculated once per posting, and percentages use all 66 postings as the denominator.</p>
 <p>The percentages use all selected candidate postings as the denominator. A missing skill list does not establish that a posting requires no skills.</p>
-<div id="224d1920" class="cell" data-execution_count="1">
+<div id="5af82715" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
 <pre><code>Across 66 selected candidate postings, 64 have at least one recorded skill.</code></pre>
 </div>
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_2fc2e" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Skill</th>
-<th data-quarto-table-cell-role="th">Postings</th>
-<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+<th id="T_2fc2e_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Skill</th>
+<th id="T_2fc2e_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings</th>
+<th id="T_2fc2e_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Share of all selected postings</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Rehabilitation</td>
-<td>35</td>
-<td>53.0%</td>
+<td id="T_2fc2e_row0_col0" class="data row0 col0">System Requirements</td>
+<td id="T_2fc2e_row0_col1" class="data row0 col1">31</td>
+<td id="T_2fc2e_row0_col2" class="data row0 col2">47.0%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>System Requirements</td>
-<td>31</td>
-<td>47.0%</td>
+<td id="T_2fc2e_row1_col0" class="data row1 col0">Management</td>
+<td id="T_2fc2e_row1_col1" class="data row1 col1">25</td>
+<td id="T_2fc2e_row1_col2" class="data row1 col2">37.9%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>Management</td>
-<td>25</td>
-<td>37.9%</td>
+<td id="T_2fc2e_row2_col0" class="data row2 col0">Operations</td>
+<td id="T_2fc2e_row2_col1" class="data row2 col1">17</td>
+<td id="T_2fc2e_row2_col2" class="data row2 col2">25.8%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>Operations</td>
-<td>17</td>
-<td>25.8%</td>
+<td id="T_2fc2e_row3_col0" class="data row3 col0">Adjudication</td>
+<td id="T_2fc2e_row3_col1" class="data row3 col1">14</td>
+<td id="T_2fc2e_row3_col2" class="data row3 col2">21.2%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>Adjudication</td>
-<td>14</td>
-<td>21.2%</td>
+<td id="T_2fc2e_row4_col0" class="data row4 col0">Online Assessments</td>
+<td id="T_2fc2e_row4_col1" class="data row4 col1">13</td>
+<td id="T_2fc2e_row4_col2" class="data row4 col2">19.7%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>Online Assessments</td>
-<td>13</td>
-<td>19.7%</td>
+<td id="T_2fc2e_row5_col0" class="data row5 col0">Leadership</td>
+<td id="T_2fc2e_row5_col1" class="data row5 col1">11</td>
+<td id="T_2fc2e_row5_col2" class="data row5 col2">16.7%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
-<td>Leadership</td>
-<td>11</td>
-<td>16.7%</td>
+<td id="T_2fc2e_row6_col0" class="data row6 col0">Planning</td>
+<td id="T_2fc2e_row6_col1" class="data row6 col1">10</td>
+<td id="T_2fc2e_row6_col2" class="data row6 col2">15.2%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
-<td>Planning</td>
-<td>10</td>
-<td>15.2%</td>
+<td id="T_2fc2e_row7_col0" class="data row7 col0">Coordinating</td>
+<td id="T_2fc2e_row7_col1" class="data row7 col1">9</td>
+<td id="T_2fc2e_row7_col2" class="data row7 col2">13.6%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
-<td>Coordinating</td>
-<td>9</td>
-<td>13.6%</td>
+<td id="T_2fc2e_row8_col0" class="data row8 col0">Research</td>
+<td id="T_2fc2e_row8_col1" class="data row8 col1">9</td>
+<td id="T_2fc2e_row8_col2" class="data row8 col2">13.6%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
-<td>Research</td>
-<td>9</td>
-<td>13.6%</td>
+<td id="T_2fc2e_row9_col0" class="data row9 col0">Military Service</td>
+<td id="T_2fc2e_row9_col1" class="data row9 col1">8</td>
+<td id="T_2fc2e_row9_col2" class="data row9 col2">12.1%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">10</th>
-<td>Military Service</td>
-<td>8</td>
-<td>12.1%</td>
+<td id="T_2fc2e_row10_col0" class="data row10 col0">Resource Management</td>
+<td id="T_2fc2e_row10_col1" class="data row10 col1">8</td>
+<td id="T_2fc2e_row10_col2" class="data row10 col2">12.1%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">11</th>
-<td>Resource Management</td>
-<td>8</td>
-<td>12.1%</td>
+<td id="T_2fc2e_row11_col0" class="data row11 col0">Financial Management</td>
+<td id="T_2fc2e_row11_col1" class="data row11 col1">7</td>
+<td id="T_2fc2e_row11_col2" class="data row11 col2">10.6%</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 </div>
 </section>
 <section id="skills-by-category" class="level2">
 <h2 class="anchored" data-anchor-id="skills-by-category">Skills by Category</h2>
 <p>The overall ranking shows which skills were recorded most often across the Business and Management Analyst cohort. The tables below show the most frequently recorded skills within each category supplied by the dataset. A skill is counted once per posting within its category, and each percentage uses all selected postings as the denominator.</p>
-<div id="38e0bb6d" class="cell" data-execution_count="2">
+<div id="a9d1ea91" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_b2ef6" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Skill category</th>
-<th data-quarto-table-cell-role="th">Postings with a recorded skill</th>
-<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+<th id="T_b2ef6_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Skill category</th>
+<th id="T_b2ef6_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings with a recorded skill</th>
+<th id="T_b2ef6_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Share of all selected postings</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Common</td>
-<td>51</td>
-<td>77.3%</td>
+<td id="T_b2ef6_row0_col0" class="data row0 col0">Common</td>
+<td id="T_b2ef6_row0_col1" class="data row0 col1">51</td>
+<td id="T_b2ef6_row0_col2" class="data row0 col2">77.3%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>Specialized</td>
-<td>60</td>
-<td>90.9%</td>
+<td id="T_b2ef6_row1_col0" class="data row1 col0">Specialized</td>
+<td id="T_b2ef6_row1_col1" class="data row1 col1">60</td>
+<td id="T_b2ef6_row1_col2" class="data row1 col2">90.9%</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 <section id="common-skills" class="level3 cell-output cell-output-display cell-output-markdown">
 <h3 class="anchored" data-anchor-id="common-skills">Common Skills</h3>
 </section>
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_e5789" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Skill</th>
-<th data-quarto-table-cell-role="th">Postings</th>
-<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+<th id="T_e5789_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Skill</th>
+<th id="T_e5789_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings</th>
+<th id="T_e5789_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Share of all selected postings</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Management</td>
-<td>25</td>
-<td>37.9%</td>
+<td id="T_e5789_row0_col0" class="data row0 col0">Management</td>
+<td id="T_e5789_row0_col1" class="data row0 col1">25</td>
+<td id="T_e5789_row0_col2" class="data row0 col2">37.9%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>Operations</td>
-<td>17</td>
-<td>25.8%</td>
+<td id="T_e5789_row1_col0" class="data row1 col0">Operations</td>
+<td id="T_e5789_row1_col1" class="data row1 col1">17</td>
+<td id="T_e5789_row1_col2" class="data row1 col2">25.8%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>Leadership</td>
-<td>11</td>
-<td>16.7%</td>
+<td id="T_e5789_row2_col0" class="data row2 col0">Leadership</td>
+<td id="T_e5789_row2_col1" class="data row2 col1">11</td>
+<td id="T_e5789_row2_col2" class="data row2 col2">16.7%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>Planning</td>
-<td>10</td>
-<td>15.2%</td>
+<td id="T_e5789_row3_col0" class="data row3 col0">Planning</td>
+<td id="T_e5789_row3_col1" class="data row3 col1">10</td>
+<td id="T_e5789_row3_col2" class="data row3 col2">15.2%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>Coordinating</td>
-<td>9</td>
-<td>13.6%</td>
+<td id="T_e5789_row4_col0" class="data row4 col0">Coordinating</td>
+<td id="T_e5789_row4_col1" class="data row4 col1">9</td>
+<td id="T_e5789_row4_col2" class="data row4 col2">13.6%</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 <section id="specialized-skills" class="level3 cell-output cell-output-display cell-output-markdown">
 <h3 class="anchored" data-anchor-id="specialized-skills">Specialized Skills</h3>
 </section>
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_12461" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Skill</th>
-<th data-quarto-table-cell-role="th">Postings</th>
-<th data-quarto-table-cell-role="th">Share of all selected postings</th>
+<th id="T_12461_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Skill</th>
+<th id="T_12461_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings</th>
+<th id="T_12461_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Share of all selected postings</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Rehabilitation</td>
-<td>35</td>
-<td>53.0%</td>
+<td id="T_12461_row0_col0" class="data row0 col0">System Requirements</td>
+<td id="T_12461_row0_col1" class="data row0 col1">31</td>
+<td id="T_12461_row0_col2" class="data row0 col2">47.0%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>System Requirements</td>
-<td>31</td>
-<td>47.0%</td>
+<td id="T_12461_row1_col0" class="data row1 col0">Adjudication</td>
+<td id="T_12461_row1_col1" class="data row1 col1">14</td>
+<td id="T_12461_row1_col2" class="data row1 col2">21.2%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>Adjudication</td>
-<td>14</td>
-<td>21.2%</td>
+<td id="T_12461_row2_col0" class="data row2 col0">Online Assessments</td>
+<td id="T_12461_row2_col1" class="data row2 col1">13</td>
+<td id="T_12461_row2_col2" class="data row2 col2">19.7%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>Online Assessments</td>
-<td>13</td>
-<td>19.7%</td>
+<td id="T_12461_row3_col0" class="data row3 col0">Military Service</td>
+<td id="T_12461_row3_col1" class="data row3 col1">8</td>
+<td id="T_12461_row3_col2" class="data row3 col2">12.1%</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>Military Service</td>
-<td>8</td>
-<td>12.1%</td>
+<td id="T_12461_row4_col0" class="data row4 col0">Resource Management</td>
+<td id="T_12461_row4_col1" class="data row4 col1">8</td>
+<td id="T_12461_row4_col2" class="data row4 col2">12.1%</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 </div>
 <p>A posting can contribute to more than one category. Category shares can therefore add up to more than 100%.</p>
@@ -414,108 +378,90 @@ ul.task-list li input[type="checkbox"] {
 <section id="analysis-related-job-titles" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-related-job-titles">Analysis-Related Job Titles</h2>
 <p>We compare two title-based definitions within the 66-posting Business and Management Analyst cohort. The narrow definition matches titles containing “analytics.” The broader definition also includes “analyst” and “analysis.” The two counts overlap because the broader definition includes the narrow group.</p>
-<div id="597a4e94" class="cell" data-execution_count="3">
+<div id="bcd9e05f" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_174f9" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Title screen</th>
-<th data-quarto-table-cell-role="th">Postings</th>
-<th data-quarto-table-cell-role="th">Share of cohort</th>
+<th id="T_174f9_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Title screen</th>
+<th id="T_174f9_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings</th>
+<th id="T_174f9_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Share of cohort</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Analytics only</td>
-<td>0</td>
-<td>0.0%</td>
+<td id="T_174f9_row0_col0" class="data row0 col0">Analytics only</td>
+<td id="T_174f9_row0_col1" class="data row0 col1">0</td>
+<td id="T_174f9_row0_col2" class="data row0 col2">0.0%</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>Analyst, Analysis, or Analytics</td>
-<td>66</td>
-<td>100.0%</td>
+<td id="T_174f9_row1_col0" class="data row1 col0">Analyst, Analysis, or Analytics</td>
+<td id="T_174f9_row1_col1" class="data row1 col1">66</td>
+<td id="T_174f9_row1_col2" class="data row1 col2">100.0%</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Most frequent titles under the broader definition:</code></pre>
 </div>
 <div class="cell-output cell-output-display">
-<div>
+<style type="text/css">
+</style>
 
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table id="T_8b70a" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">Job title</th>
-<th data-quarto-table-cell-role="th">Postings</th>
+<th id="T_8b70a_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Job title</th>
+<th id="T_8b70a_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Postings</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>Management Analyst</td>
-<td>25</td>
+<td id="T_8b70a_row0_col0" class="data row0 col0">Management Analyst</td>
+<td id="T_8b70a_row0_col1" class="data row0 col1">25</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>Program Analyst</td>
-<td>14</td>
+<td id="T_8b70a_row1_col0" class="data row1 col0">Program Analyst</td>
+<td id="T_8b70a_row1_col1" class="data row1 col1">14</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>Management And Program Analyst</td>
-<td>9</td>
+<td id="T_8b70a_row2_col0" class="data row2 col0">Management And Program Analyst</td>
+<td id="T_8b70a_row2_col1" class="data row2 col1">9</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>Financial Management Analyst</td>
-<td>7</td>
+<td id="T_8b70a_row3_col0" class="data row3 col0">Financial Management Analyst</td>
+<td id="T_8b70a_row3_col1" class="data row3 col1">7</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>Supervisory Management And Program Analyst</td>
-<td>3</td>
+<td id="T_8b70a_row4_col0" class="data row4 col0">Supervisory Management And Program Analyst</td>
+<td id="T_8b70a_row4_col1" class="data row4 col1">3</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>Business Operations Analyst</td>
-<td>2</td>
+<td id="T_8b70a_row5_col0" class="data row5 col0">Business Operations Analyst</td>
+<td id="T_8b70a_row5_col1" class="data row5 col1">2</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
-<td>Management Analyst - Ces Recent Graduate</td>
-<td>1</td>
+<td id="T_8b70a_row6_col0" class="data row6 col0">Management Analyst - Ces Recent Graduate</td>
+<td id="T_8b70a_row6_col1" class="data row6 col1">1</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
-<td>Management Program Analyst</td>
-<td>1</td>
+<td id="T_8b70a_row7_col0" class="data row7 col0">Management Program Analyst</td>
+<td id="T_8b70a_row7_col1" class="data row7 col1">1</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
-<td>Supervisory Program Analyst</td>
-<td>1</td>
+<td id="T_8b70a_row8_col0" class="data row8 col0">Supervisory Program Analyst</td>
+<td id="T_8b70a_row8_col1" class="data row8 col1">1</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
-<td>Business Analyst</td>
-<td>1</td>
+<td id="T_8b70a_row9_col0" class="data row9 col0">Business Analyst</td>
+<td id="T_8b70a_row9_col1" class="data row9 col1">1</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 </div>
 <p>The title counts describe the roles represented in this cohort. The skill counts above describe qualifications recorded in the postings. Because the cohort was selected using analyst-related titles, the broad title match is expected to be common within this sample.</p>
