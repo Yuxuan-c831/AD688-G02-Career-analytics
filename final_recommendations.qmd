@@ -6,21 +6,21 @@ title: "Final Recommendations"
 
 Students exploring Business and Management Analyst work within NAICS 6113 should start by searching for **Management Analyst**, then expand to **Program Analyst** and related titles. Management Analyst appeared in 25 of the 66 target postings; Program Analyst appeared in 14. Searching both names covers the two most frequent titles in this sample.
 
-The [Final Analysis](final_analysis.qmd) also ranked Management Analyst first among four common titles under all five tested scenarios including changes to the scoring weights and assumptions about missing experience. This makes it a reasonable **first search term within this dataset**. The four ranked titles account for 55 of the 66 target postings so students should still search beyond them.
+The [Final Analysis](final_analysis.qmd) also ranked Management Analyst first among four common titles under all five tested scenarios, including changes to the scoring weights and assumptions about missing experience. This makes it a reasonable **first search term within this dataset**. The four ranked titles account for 55 of the 66 target postings, so students should still search beyond them.
 
-The score needs careful interpretation. Among postings with a valid minimum-experience record, **all four ranked titles had a recorded minimum of 0–2 years**. Experience therefore did not distinguish them in the main score. Management Analyst ranked first largely because it had more postings and relatively complete qualification information.
+The score needs careful interpretation. In all four title groups, every posting with a valid minimum-experience record fell in the 0–2-year category. Experience therefore did not distinguish the groups in the main score. Management Analyst ranked first largely because it had more postings and relatively complete qualification information.
 
 ## Decide Whether a Role Actually Fits
 
-Our target cohort was selected by job title. An “Analyst” title does not tell a student how much data analysis the work involves. After finding a posting, students should check its responsibilities for activities they want to do such as analyzing operational data, evaluating programs, preparing reports or communicating findings. They should also check the specific education and experience requirements before applying.
+Our target cohort was selected by job title. An “Analyst” title does not tell a student how much data analysis the work involves. After finding a posting, students should check whether its responsibilities match the work they want to do. This might include analyzing operational data, evaluating programs, preparing reports or communicating findings. They should also check the specific education and experience requirements before applying.
 
-The [Career Evaluation](career_evaluation.qmd) is useful for comparing what was recorded across postings but some qualification fields are missing. In particular, a recorded minimum of zero years should not be treated as confirmation that a role accepts applicants without prior experience. The full posting is the better source for an application decision.
+The [Career Evaluation](career_evaluation.qmd) is useful for comparing what was recorded across postings, but some qualification fields are missing. In particular, a recorded minimum of zero years should not be treated as confirmation that a role accepts applicants without prior experience. The full posting is the better source for an application decision.
 
 ## Prepare Evidence of Analytical Work
 
-A student pursuing these roles would benefit from a small, complete work sample: define a question, clean a dataset, present a useful chart or dashboard and explain the finding and its limits. This gives an employer something concrete to evaluate and can be adapted to the responsibilities of a particular posting.
+A useful work sample could start with a clear question and a dataset the student has cleaned. It should include a chart or dashboard and explain the finding and its limits. This gives an employer something concrete to evaluate and can be adapted to the responsibilities of a particular posting.
 
-The [Skill Gap Analysis](skill_gap_analysis.qmd) found skill records for 64 of the 66 target postings but individual analytics skills were rarely recorded: Data Analysis and Data Quality each appeared in two postings and Power BI appeared in one. Students should use the skills named in the **specific jobs they want** to guide what they practice and show.
+The [Skill Gap Analysis](skill_gap_analysis.qmd) found skill records for 64 of the 66 target postings. Individual analytics skills were rarely recorded: Data Analysis and Data Quality each appeared in two postings and Power BI appeared in one. These are counts of recorded skills, not a complete measure of what the jobs require. Students should use the skills named in the **specific jobs they want** to guide what they practice and show.
 
 ## Keep the Two Samples Separate
 

@@ -8,7 +8,7 @@ format:
 
 ## Data Source and Scope
 
-The analysis uses 1,039 job postings from the Jobs 2026 dataset. All selected records belong to NAICS 6113, Colleges, Universities, and Professional Schools. The source file contains 288 columns. The original file is retained without modification, while the following steps create smaller processed datasets for the project analysis.
+The analysis uses 1,039 job postings from the Jobs 2026 dataset. All selected records belong to NAICS 6113, Colleges, Universities and Professional Schools. The source file contains 288 columns. The original file is retained without modification, while the following steps create smaller processed datasets for the project analysis.
 
 ```{python}
 #| label: load-data
@@ -428,7 +428,7 @@ pd.DataFrame({
 
 ## Target Career Cohort
 
-The project focuses on the Business and Management Analyst career pathway within NAICS 6113. The target cohort is selected from standardized job titles. It includes management analysts, program analysts, business analysts, and closely related title variants. Behavior analysts and nurse risk management analysts are excluded because they represent different career pathways.
+The project focuses on the Business and Management Analyst career pathway within NAICS 6113. The target cohort is selected from standardized job titles. It includes management analysts, program analysts, business analysts and closely related title variants. Behavior analysts and nurse risk management analysts are excluded because they represent different career pathways.
 
 ```{python}
 #| label: create-target-career-cohort
@@ -532,4 +532,4 @@ cohort_summary = pd.DataFrame({
 cohort_summary
 ```
 
-The resulting cohort contains 66 postings, representing 6.4% of the full NAICS 6113 sample. The limited cohort size reflects the availability of career-related postings within this industry. The same target cohort is used in the skill-gap, career-evaluation, and recommendation analyses.
+The resulting cohort contains 66 postings, representing 6.4% of the full NAICS 6113 sample. This is the number of postings that matched our title-based selection rules in the industry dataset. The same 66 postings are used in the skill-gap analysis, career evaluation and final scorecard. They also inform the recommendations.

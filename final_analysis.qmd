@@ -20,9 +20,9 @@ Each title receives a score from 0 to 100 using three factors:
 - **Recorded lower experience threshold (40%):** the share of postings with a *valid recorded minimum* of 0–2 years, among postings with a valid minimum.
 - **Qualification information coverage (20%):** the share of postings with both an education label and a valid minimum-experience value.
 
-Volume matters because students need roles they can find. The experience measure helps identify titles whose *recorded requirements* may be more approachable to someone early in a career. Information coverage matters because a title is harder to assess when qualification fields are missing. These weights express a student search preference; they were not estimated from hiring outcomes.
+A title with more postings gives students more listings to search. The experience factor is intended to identify lower recorded requirements. Information coverage shows how much of each group's qualifications we can assess. The weights reflect a student search preference; they were not estimated from hiring outcomes.
 
-A recorded minimum of zero years does **not** prove that a posting accepts applicants without experience. Missing experience values are excluded from the middle factor and examined separately below. The score does not use salary because valid salary information is sparse in the wider industry sample and the industry median does not describe this 66-posting cohort.
+A recorded minimum of zero years does **not** prove that a posting accepts applicants without experience. Missing experience values are excluded from the experience factor and examined separately below. The score does not use salary because valid salary information is sparse in the wider industry sample and the industry median does not describe this 66-posting cohort.
 
 ```{python}
 #| label: career-priority-scorecard

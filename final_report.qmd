@@ -1,5 +1,65 @@
 ---
-title: "Final Report"
+title: "Career Analytics in Higher Education"
+subtitle: "Business and Management Analyst Roles in NAICS 6113"
+format: docx
+bibliography: references.bib
 ---
 
-Content will be added after the project scope is finalized.
+# Research Question
+
+This report asks where a student should begin looking for Business and Management Analyst work in higher education. We use job postings from NAICS 6113, Colleges, Universities and Professional Schools. Research universities also contribute to regional economic activity [@lendel2010impact], which provides context for studying this industry.
+
+The dataset contains 1,039 postings from the industry. We selected 66 postings for the target career group using job titles. The larger sample describes the industry; the smaller one supports our career analysis.
+
+# Data and Scope
+
+We cleaned the posting dates and standardized titles, employment types and work-arrangement labels. We kept missing information as missing. Salary figures were used only when they could be reliably expressed as annual amounts.
+
+The career screen includes management, program and business analyst titles and close variants. It excludes specified analyst titles from unrelated career paths. This gives us a consistent set of 66 postings, but a title cannot confirm what someone would do in the job. Relevant roles with other titles may also be missing.
+
+The selected postings contain 371 skill records. At least one skill was recorded for 64 of the 66 jobs.
+
+# Industry Market Baseline
+
+The 1,039 postings cover a range of work in higher education. Teaching and administrative roles appear alongside analyst positions. Jobs are listed in several cities, with New York and San Antonio among the most common locations shown in our market analysis.
+
+Only 138 postings, or 13.3% of the industry sample, had a valid annualized salary. Their median was $52,000. Work arrangement was known for 263 postings, or 25.3%. We should not treat the remaining records as having any particular salary or work arrangement.
+
+The posting dates run from January to September 2026. Of the 1,039 records, 640 were dated in June. This concentration may reflect how the data was collected, so we do not use it as evidence of a sudden increase in hiring.
+
+# Career and Skill Findings
+
+Management Analyst appeared in 25 of the 66 target postings. Program Analyst appeared in 14. Together they account for 39 postings, or 59.1% of the career sample. They are useful titles to search, though their duties still need to be checked in each job description.
+
+The career evaluation also summarizes recorded education and minimum experience requirements. Some records are incomplete. A minimum of zero years in the data does not, by itself, confirm that an employer will consider applicants with no experience.
+
+The skill data has a similar limitation. Data Analysis and Data Quality were each explicitly recorded in two postings. Power BI appeared in one. These counts are too small to establish that one tool is required across the career group. A student should pay closer attention to the skills listed in the jobs they intend to apply for.
+
+The skill-gap page uses the two team members' self-ratings to show how a student might compare current skills with a chosen target. Both rated Data Analysis and Data Quality at 3 out of 5. Both rated Power BI at 2 against a target of 3. These ratings describe the team members, not the students using the website or the employers in the dataset.
+
+# Final Analysis
+
+We built a scorecard to help students choose a first search term. It compares four titles that together account for 55 of the 66 target postings. Posting volume contributes 40% of the score. Among postings with valid minimum-experience data, the share recorded at 0–2 years contributes another 40%. The remaining 20% reflects how often both education and minimum experience information are available. These weights represent a search preference, not a formula learned from hiring outcomes.
+
+| Job title | Postings | Valid experience records | Recorded 0–2 years | Score |
+|:---|---:|---:|---:|---:|
+| Management Analyst | 25 | 24 | 24 | 98.4 |
+| Program Analyst | 14 | 12 | 12 | 79.5 |
+| Management and Program Analyst | 9 | 9 | 9 | 72.2 |
+| Financial Management Analyst | 7 | 5 | 5 | 62.6 |
+
+Management Analyst ranked first under the main score and under four alternative scenarios. We changed the weights and tested optimistic and conservative assumptions for missing experience records. Its position did not change.
+
+The 98.4 score needs context. In all four title groups, every posting with valid minimum-experience data fell in the 0–2-year category. That factor could not separate the groups. Management Analyst led mainly because it had the most postings and relatively complete qualification data. **A score of 98.4 does not mean a 98.4% chance of being hired.**
+
+# Recommendations
+
+A student can begin with Management Analyst as a search term, then try Program Analyst and related titles. This follows the number of postings we found and the scorecard result. The search should not stop there: 11 of the 66 selected jobs had titles outside the four groups in the scorecard.
+
+Before applying, students should read the full posting. The title screen does not tell us whether a role involves the kind of analysis they want to do. The posting is also the place to check experience requirements and pay. In particular, the $52,000 median from the **industry sample** should not be presented as the expected salary for the 66 target jobs.
+
+Students can prepare one complete piece of analytical work to discuss in applications. It should show the question they asked, how they handled the data and what they concluded. The software used can then be chosen to match the jobs they are pursuing. Our skill counts do not justify telling every student to learn the same tool.
+
+# Limitations
+
+This is a small sample from one industry. The target jobs were selected by title rather than a review of every job's duties. Some fields are missing. The scorecard has not been tested against hiring outcomes. It can help a student decide where to start searching, but it cannot decide which job is best for that person.
