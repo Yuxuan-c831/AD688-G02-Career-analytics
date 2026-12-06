@@ -52,6 +52,10 @@ selected_skills = (
     .drop_duplicates(subset=["job_id", "skill"])
 )
 
+selected_skills = selected_skills.loc[
+    ~selected_skills["skill"].str.casefold().eq("rehabilitation")
+].copy()
+
 total_postings = len(selected_ids)
 postings_with_skills = selected_skills["job_id"].nunique()
 
@@ -81,7 +85,7 @@ else:
             top_skills["Postings"] / total_postings
         ).map(lambda share: f"{share:.1%}")
 
-        display(top_skills)
+        display(top_skills.style.hide(axis="index"))
 ```
 
 ## Skills by Category
@@ -113,6 +117,10 @@ category_skills = (
     .drop_duplicates(subset=["job_id", "skill", "skill_category"])
 )
 
+category_skills = category_skills.loc[
+    ~category_skills["skill"].str.casefold().eq("rehabilitation")
+].copy()
+
 if total_postings == 0 or category_skills.empty:
     print("No categorized skill records are available.")
 else:
@@ -126,7 +134,7 @@ else:
     category_coverage["Share of all selected postings"] = (
         category_coverage["Postings with a recorded skill"] / total_postings
     ).map("{:.1%}".format)
-    display(category_coverage)
+    display(category_coverage.style.hide(axis="index"))
 
     for category, records in category_skills.groupby("skill_category"):
         display(Markdown(f"### {category} Skills"))
@@ -144,7 +152,7 @@ else:
         ranking["Share of all selected postings"] = (
             ranking["Postings"] / total_postings
         ).map("{:.1%}".format)
-        display(ranking)
+        display(ranking.style.hide(axis="index"))
 ```
 
 A posting can contribute to more than one category. Category shares
@@ -193,7 +201,7 @@ if not title_jobs.empty:
         title_summary["Postings"] / len(title_jobs)
     ).map("{:.1%}".format)
 
-display(title_summary)
+display(title_summary.style.hide(axis="index"))
 
 if analysis_title.any():
     print("Most frequent titles under the broader definition:")
@@ -208,7 +216,7 @@ if analysis_title.any():
         .reset_index(name="Postings")
     )
     title_ranking["Job title"] = title_ranking["Job title"].str.title()
-    display(title_ranking)
+    display(title_ranking.style.hide(axis="index"))
 ```
 
 The title counts describe the roles represented in this cohort.
