@@ -201,7 +201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="data-source-and-scope" class="level2">
 <h2 class="anchored" data-anchor-id="data-source-and-scope">Data Source and Scope</h2>
-<p>The analysis uses 1,039 job postings from the Jobs 2026 dataset. All selected records belong to NAICS 6113, Colleges, Universities, and Professional Schools. The source file contains 288 columns. The original file is retained without modification, while the following steps create smaller processed datasets for the project analysis.</p>
+<p>The analysis uses 1,039 job postings from the Jobs 2026 dataset. All selected records belong to NAICS 6113, Colleges, Universities and Professional Schools. The source file contains 288 columns. The original file is retained without modification, while the following steps create smaller processed datasets for the project analysis.</p>
 <div id="load-data" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -726,7 +726,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="target-career-cohort" class="level2">
 <h2 class="anchored" data-anchor-id="target-career-cohort">Target Career Cohort</h2>
-<p>The project focuses on the Business and Management Analyst career pathway within NAICS 6113. The target cohort is selected from standardized job titles. It includes management analysts, program analysts, business analysts, and closely related title variants. Behavior analysts and nurse risk management analysts are excluded because they represent different career pathways.</p>
+<p>The project focuses on the Business and Management Analyst career pathway within NAICS 6113. The target cohort is selected from standardized job titles. It includes management analysts, program analysts, business analysts and closely related title variants. Behavior analysts and nurse risk management analysts are excluded because they represent different career pathways.</p>
 <div id="cell-create-target-career-cohort" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -872,7 +872,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The resulting cohort contains 66 postings, representing 6.4% of the full NAICS 6113 sample. The limited cohort size reflects the availability of career-related postings within this industry. The same target cohort is used in the skill-gap, career-evaluation, and recommendation analyses.</p>
+<p>The resulting cohort contains 66 postings, representing 6.4% of the full NAICS 6113 sample. This is the number of postings that matched our title-based selection rules in the industry dataset. The same 66 postings are used in the skill-gap analysis, career evaluation and final scorecard. They also inform the recommendations.</p>
 
 
 </section>
