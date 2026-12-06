@@ -56,18 +56,109 @@
     "text": "Introduction\nWe are considering the career pathways in to the NAICS industry 6113 (Colleges, Universities, and Professional Schools)\nLendel (2010) The presence of research universities has a positive and economically meaningful effect on metropolitan economies, with the pattern of statistical significance and the signs of the regression coefficients suggesting this impact is above cyclical economic changes. Impact by Business Cycle Phase: The impact of research universities on regional economic outcomes is very strong in the expansion phase of the business cycle (1998–2001), while during the contraction phase (2002–2004), only prominent research universities have a strong and statistically significant impact on regional economies.\n\n\n\n\n\nReferences\n\nLendel, Iryna. 2010. “The Impact of Research Universities on Regional Economies: The Concept of University Products.” Economic Development Quarterly 24 (3): 210–30."
   },
   {
-    "objectID": "final_recommendations.html",
-    "href": "final_recommendations.html",
-    "title": "Final Recommendations",
+    "objectID": "final_analysis.html",
+    "href": "final_analysis.html",
+    "title": "Final Analysis: Career Search Priorities",
     "section": "",
-    "text": "Content will be added after the project scope is finalized."
+    "text": "Which job titles should a student search first when exploring Business and Management Analyst roles within NAICS 6113?\nThis analysis uses the 66 title-selected postings described in Data Preparation. It compares four frequently occurring, specific job titles. Other titles remain part of the 66-posting career cohort but are not ranked here because each has fewer postings. The score is a search priority, not a measure of job quality, hiring probability, or personal eligibility."
   },
   {
-    "objectID": "final_report.html",
-    "href": "final_report.html",
-    "title": "Final Report",
+    "objectID": "final_analysis.html#question-and-scope",
+    "href": "final_analysis.html#question-and-scope",
+    "title": "Final Analysis: Career Search Priorities",
     "section": "",
-    "text": "Content will be added after the project scope is finalized."
+    "text": "Which job titles should a student search first when exploring Business and Management Analyst roles within NAICS 6113?\nThis analysis uses the 66 title-selected postings described in Data Preparation. It compares four frequently occurring, specific job titles. Other titles remain part of the 66-posting career cohort but are not ranked here because each has fewer postings. The score is a search priority, not a measure of job quality, hiring probability, or personal eligibility."
+  },
+  {
+    "objectID": "final_analysis.html#how-the-score-works",
+    "href": "final_analysis.html#how-the-score-works",
+    "title": "Final Analysis: Career Search Priorities",
+    "section": "How the Score Works",
+    "text": "How the Score Works\nEach title receives a score from 0 to 100 using three factors:\n\nPosting volume (40%): the title’s posting count divided by the largest count among the four titles.\nRecorded lower experience threshold (40%): the share of postings with a valid recorded minimum of 0–2 years, among postings with a valid minimum.\nQualification information coverage (20%): the share of postings with both an education label and a valid minimum-experience value.\n\nVolume matters because students need roles they can find. The experience measure helps identify titles whose recorded requirements may be more approachable to someone early in a career. Information coverage matters because a title is harder to assess when qualification fields are missing. These weights express a student search preference; they were not estimated from hiring outcomes.\nA recorded minimum of zero years does not prove that a posting accepts applicants without experience. Missing experience values are excluded from the middle factor and examined separately below. The score does not use salary because valid salary information is sparse in the wider industry sample and the industry median does not describe this 66-posting cohort.\n\n\nShow code\nimport numpy as np\nimport pandas as pd\nfrom IPython.display import Markdown, display\n\njobs = pd.read_parquet(\"data/processed/target_analyst_jobs.parquet\")\n\nassert jobs[\"job_id\"].nunique() == 66\nassert len(jobs) == 66\n\nrole_names = {\n    \"management analyst\": \"Management Analyst\",\n    \"program analyst\": \"Program Analyst\",\n    \"management and program analyst\": \"Management and Program Analyst\",\n    \"financial management analyst\": \"Financial Management Analyst\",\n}\n\njobs[\"role_key\"] = (\n    jobs[\"title_clean\"]\n    .astype(\"string\")\n    .str.strip()\n    .str.replace(r\"\\s+\", \" \", regex=True)\n    .str.casefold()\n)\n\nselected = jobs.loc[jobs[\"role_key\"].isin(role_names)].copy()\nselected[\"Role\"] = selected[\"role_key\"].map(role_names)\n\nyears = pd.to_numeric(selected[\"minimum_experience\"], errors=\"coerce\")\nselected[\"valid_experience\"] = years.ge(0) & np.isfinite(years)\nselected[\"recorded_0_to_2_years\"] = (\n    selected[\"valid_experience\"] & years.le(2)\n)\n\ndef has_education(value):\n    if isinstance(value, (list, tuple, np.ndarray)):\n        return len(value) &gt; 0\n    if isinstance(value, str):\n        return value.strip() not in {\"\", \"[]\", \"None\"}\n    return False\n\nselected[\"has_education\"] = selected[\"education_levels\"].map(has_education)\nselected[\"both_fields\"] = (\n    selected[\"valid_experience\"] & selected[\"has_education\"]\n)\n\nrows = []\nfor role in role_names.values():\n    group = selected.loc[selected[\"Role\"].eq(role)]\n    if group.empty:\n        continue\n\n    n = len(group)\n    known = int(group[\"valid_experience\"].sum())\n    lower_threshold = int(group[\"recorded_0_to_2_years\"].sum())\n\n    rows.append({\n        \"Role\": role,\n        \"Postings\": n,\n        \"Experience known\": known,\n        \"Recorded 0–2 years\": lower_threshold,\n        \"Both fields known\": int(group[\"both_fields\"].sum()),\n        \"Experience missing\": n - known,\n    })\n\nsummary = pd.DataFrame(rows)\nassert not summary.empty\n\nsummary[\"Volume factor\"] = (\n    summary[\"Postings\"] / summary[\"Postings\"].max()\n)\n\nsummary[\"Experience factor\"] = (\n    summary[\"Recorded 0–2 years\"]\n    / summary[\"Experience known\"].replace(0, np.nan)\n)\n\nsummary[\"Coverage factor\"] = (\n    summary[\"Both fields known\"] / summary[\"Postings\"]\n)\n\nsummary[\"Main score\"] = 100 * (\n    0.40 * summary[\"Volume factor\"]\n    + 0.40 * summary[\"Experience factor\"]\n    + 0.20 * summary[\"Coverage factor\"]\n)\n\nresult = summary[\n    [\n        \"Role\", \"Postings\", \"Experience known\",\n        \"Recorded 0–2 years\", \"Both fields known\",\n        \"Experience factor\", \"Coverage factor\", \"Main score\",\n    ]\n].sort_values(\"Main score\", ascending=False).copy()\n\nresult[\"Experience factor\"] = result[\"Experience factor\"].map(\n    lambda x: f\"{x:.1%}\" if pd.notna(x) else \"No data\"\n)\nresult[\"Coverage factor\"] = result[\"Coverage factor\"].map(\n    lambda x: f\"{x:.1%}\"\n)\nresult[\"Main score\"] = result[\"Main score\"].round(1)\n\ndisplay(result)\nprint(\n    f\"These four titles cover {len(selected)} of \"\n    f\"the 66 target postings.\"\n)\n\n\n\n\n\n\n\n\n\nRole\nPostings\nExperience known\nRecorded 0–2 years\nBoth fields known\nExperience factor\nCoverage factor\nMain score\n\n\n\n\n0\nManagement Analyst\n25\n24\n24\n23\n100.0%\n92.0%\n98.4\n\n\n1\nProgram Analyst\n14\n12\n12\n12\n100.0%\n85.7%\n79.5\n\n\n2\nManagement and Program Analyst\n9\n9\n9\n8\n100.0%\n88.9%\n72.2\n\n\n3\nFinancial Management Analyst\n7\n5\n5\n4\n100.0%\n57.1%\n62.6\n\n\n\n\n\n\n\nThese four titles cover 55 of the 66 target postings."
+  },
+  {
+    "objectID": "final_analysis.html#checking-whether-the-ranking-is-reliable",
+    "href": "final_analysis.html#checking-whether-the-ranking-is-reliable",
+    "title": "Final Analysis: Career Search Priorities",
+    "section": "Checking Whether the Ranking Is Reliable",
+    "text": "Checking Whether the Ranking Is Reliable\nThe main score is a decision aid, not a predictive model. We evaluate it in two ways. First, we shift weight toward posting volume or toward recorded experience requirements. Second, we calculate bounds for missing experience: the conservative scenario treats all missing minimums as above two years; the optimistic scenario treats them as 0–2 years. Neither assumption is claimed to be true.\nIf the leading title changes, the recommendation should present several titles as search options rather than claim that one is clearly best. The table above also shows how many experience records support each comparison.\n\n\nShow code\nsummary[\"Conservative experience factor\"] = (\n    summary[\"Recorded 0–2 years\"] / summary[\"Postings\"]\n)\n\nsummary[\"Optimistic experience factor\"] = (\n    (summary[\"Recorded 0–2 years\"] + summary[\"Experience missing\"])\n    / summary[\"Postings\"]\n)\n\nscenarios = {\n    \"Main weights (40/40/20)\": (\n        0.40, 0.40, 0.20, \"Experience factor\"\n    ),\n    \"More weight on volume (60/20/20)\": (\n        0.60, 0.20, 0.20, \"Experience factor\"\n    ),\n    \"More weight on experience (20/60/20)\": (\n        0.20, 0.60, 0.20, \"Experience factor\"\n    ),\n    \"Missing experience: conservative\": (\n        0.40, 0.40, 0.20, \"Conservative experience factor\"\n    ),\n    \"Missing experience: optimistic\": (\n        0.40, 0.40, 0.20, \"Optimistic experience factor\"\n    ),\n}\n\nchecks = []\nfor name, (w_volume, w_experience, w_coverage, experience_column) in scenarios.items():\n    comparison = summary[[\"Role\"]].copy()\n    comparison[\"Score\"] = 100 * (\n        w_volume * summary[\"Volume factor\"]\n        + w_experience * summary[experience_column]\n        + w_coverage * summary[\"Coverage factor\"]\n    )\n\n    comparison = comparison.dropna(subset=[\"Score\"])\n    comparison = comparison.sort_values(\n        [\"Score\", \"Role\"], ascending=[False, True]\n    )\n\n    checks.append({\n        \"Scenario\": name,\n        \"Highest-ranked title\": (\n            comparison.iloc[0][\"Role\"]\n            if not comparison.empty else \"Insufficient data\"\n        ),\n        \"Complete ranking\": (\n            \" &gt; \".join(comparison[\"Role\"])\n            if not comparison.empty else \"Insufficient data\"\n        ),\n    })\n\nchecks = pd.DataFrame(checks)\ndisplay(checks)\n\nleaders = checks[\"Highest-ranked title\"].unique()\n\nif len(leaders) == 1:\n    display(Markdown(\n        f\"**Interpretation:** {leaders[0]} ranks first under all five \"\n        \"specified scenarios. This is evidence that the *search priority* \"\n        \"is stable under these checks, not evidence of better hiring outcomes.\"\n    ))\nelse:\n    display(Markdown(\n        \"**Interpretation:** The first-ranked title changes when the \"\n        \"weights or missing-experience assumptions change. Students should \"\n        \"search across the leading titles and inspect individual postings \"\n        \"instead of relying on a single winner.\"\n    ))\n\n\n\n\n\n\n\n\n\nScenario\nHighest-ranked title\nComplete ranking\n\n\n\n\n0\nMain weights (40/40/20)\nManagement Analyst\nManagement Analyst &gt; Program Analyst &gt; Managem...\n\n\n1\nMore weight on volume (60/20/20)\nManagement Analyst\nManagement Analyst &gt; Program Analyst &gt; Managem...\n\n\n2\nMore weight on experience (20/60/20)\nManagement Analyst\nManagement Analyst &gt; Program Analyst &gt; Managem...\n\n\n3\nMissing experience: conservative\nManagement Analyst\nManagement Analyst &gt; Program Analyst &gt; Managem...\n\n\n4\nMissing experience: optimistic\nManagement Analyst\nManagement Analyst &gt; Program Analyst &gt; Managem...\n\n\n\n\n\n\n\nInterpretation: Management Analyst ranks first under all five specified scenarios. This is evidence that the search priority is stable under these checks, not evidence of better hiring outcomes."
+  },
+  {
+    "objectID": "final_analysis.html#what-a-student-can-use",
+    "href": "final_analysis.html#what-a-student-can-use",
+    "title": "Final Analysis: Career Search Priorities",
+    "section": "What a Student Can Use",
+    "text": "What a Student Can Use\nStudents can use the ranked titles as search terms, then read individual postings to check actual duties, education requirements, experience and skills. The ranking describes only this small, title-selected NAICS 6113 sample. It does not establish that one title pays more, offers better work or is easier to obtain. In particular, roles with missing qualification fields and titles supported by few experience records require closer review."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Team",
+    "section": "",
+    "text": "Team member information and project responsibilities will be added here."
+  },
+  {
+    "objectID": "about.html#project-team",
+    "href": "about.html#project-team",
+    "title": "Team",
+    "section": "",
+    "text": "Team member information and project responsibilities will be added here."
+  },
+  {
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
+  },
+  {
+    "objectID": "introduction.html#research-purpose",
+    "href": "introduction.html#research-purpose",
+    "title": "Introduction",
+    "section": "",
+    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
+  },
+  {
+    "objectID": "introduction.html#research-questions",
+    "href": "introduction.html#research-questions",
+    "title": "Introduction",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nWhat does the dataset show about the broader job market in NAICS 6113?\nWhat education and experience are recorded for the selected Business and Management Analyst postings?\nWhich skills appear in the selected postings, and how do the team members’ self-ratings compare with the project’s proficiency targets?"
+  },
+  {
+    "objectID": "introduction.html#data-scope-and-analytical-approach",
+    "href": "introduction.html#data-scope-and-analytical-approach",
+    "title": "Introduction",
+    "section": "Data Scope and Analytical Approach",
+    "text": "Data Scope and Analytical Approach\nThe starting dataset contains 1,039 postings labeled NAICS 6113. The Market Baseline provides context for the broader industry sample.\nFollowing the title-based rules described in Data Preparation, we identified 66 unique postings for the Business and Management Analyst pathway. The cohort includes roles such as Management Analyst, Program Analyst, and Business Analyst. The Career Evaluation summarizes education and experience for this cohort, and the Skill Gap Analysis uses the same 66 postings to examine recorded skills.\nThe findings describe this title-screened cohort. Job titles can capture roles with different duties, and some postings lack qualification or skill information."
+  },
+  {
+    "objectID": "introduction.html#research-background",
+    "href": "introduction.html#research-background",
+    "title": "Introduction",
+    "section": "Research Background",
+    "text": "Research Background\nResearch universities can contribute to regional economic activity (Lendel 2010). Within higher education, analytics work can support decisions about enrollment, student retention, program evaluation, and institutional reporting. These responsibilities can appear under different job titles, including data analyst, institutional research analyst, and reporting analyst.\nFor students exploring this career path, job postings can show how employers describe the work and what qualifications they list. We examine both job titles and descriptions because a title alone may not reveal whether data analysis is a significant part of the role."
+  },
+  {
+    "objectID": "introduction.html#how-to-read-the-results",
+    "href": "introduction.html#how-to-read-the-results",
+    "title": "Introduction",
+    "section": "How to Read the Results",
+    "text": "How to Read the Results\nStudents exploring analytics careers in higher education can use the results to identify job titles worth searching for and qualifications worth checking in the original postings. The market baseline provides context for NAICS 6113, while the career evaluation examines education and experience in the keyword-screened sample. The skill gap analysis examines the skills that appear in the postings.\nThe findings depend on the dataset and screening rules. Some candidates may fall outside the target career pathway, and some postings lack qualification information. These results can guide further research into specific roles and employers."
+  },
+  {
+    "objectID": "introduction.html#analytics-in-higher-education",
+    "href": "introduction.html#analytics-in-higher-education",
+    "title": "Introduction",
+    "section": "Analytics in Higher Education",
+    "text": "Analytics in Higher Education\nColleges and universities make decisions about which programs to offer, how to support students, and where to allocate resources. Data analysts can help answer questions such as: Which programs are seeing changes in enrollment? At what point do students tend to leave a program? How do participation and completion rates vary across student groups? Answering these questions can involve combining records from different systems, checking data quality, and explaining the results to decision-makers.\nFor students exploring this career path, the work can take several forms. An institutional research role might analyze enrollment and graduation patterns. An admissions reporting role might track how applicants move from application to enrollment. A program evaluation role might examine participation and outcomes. These examples help explain why our search covers job descriptions as well as titles."
+  },
+  {
+    "objectID": "introduction.html#industry-and-career-scope",
+    "href": "introduction.html#industry-and-career-scope",
+    "title": "Introduction",
+    "section": "Industry and Career Scope",
+    "text": "Industry and Career Scope\nWe use NAICS 6113 to define the industry scope and look for analytics responsibilities within that industry. A posting can come from a university and still be unrelated to analytics. Likewise, a title such as “Analyst” can describe very different responsibilities depending on the employer and department. We therefore treat keyword matches as candidates and use the career evaluation to show how the choice of screening rule affects the results.\nThis distinction matters for students who want to decide which roles to search for and what to prepare before applying. For example, an applicant can use the postings to identify relevant qualifications, then compare those qualifications with their coursework and portfolio. The project provides a starting point for that comparison by showing which requirements appear in the sample and where information is missing."
   },
   {
     "objectID": "market_baseline.html",
@@ -133,74 +224,46 @@
     "text": "What the Market Baseline Means\nNAICS 6113 contains several different career paths within higher education. The sample includes teaching, administration, analysis, sales, technical work and institutional support. Later career comparisons should therefore evaluate specific job families and skills instead of treating the industry as one uniform occupation.\nThe results also show that education, experience, compensation do not follow one simple progression. Advanced education classifications are not always associated with more required experience while salary differences depend heavily on the type of position. Flexible work arrangements appear most clearly in contract and temporary employment. Together, these findings suggest that job function, employment structure, specific qualifications both should be considered together when evaluating career opportunities."
   },
   {
-    "objectID": "introduction.html",
-    "href": "introduction.html",
-    "title": "Introduction",
+    "objectID": "final_report.html",
+    "href": "final_report.html",
+    "title": "Final Report",
     "section": "",
-    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
+    "text": "Content will be added after the project scope is finalized."
   },
   {
-    "objectID": "introduction.html#research-purpose",
-    "href": "introduction.html#research-purpose",
-    "title": "Introduction",
+    "objectID": "final_recommendations.html",
+    "href": "final_recommendations.html",
+    "title": "Final Recommendations",
     "section": "",
-    "text": "This project examines the Business and Management Analyst career pathway in job postings labeled NAICS 6113 (Colleges, Universities, and Professional Schools). We examine recorded education, experience, and skills to help students understand the qualifications listed for these roles and identify areas for further practice."
+    "text": "Students exploring Business and Management Analyst work within NAICS 6113 should start by searching for Management Analyst, then expand to Program Analyst and related titles. Management Analyst appeared in 25 of the 66 target postings; Program Analyst appeared in 14. Searching both names covers the two most frequent titles in this sample.\nThe Final Analysis also ranked Management Analyst first among four common titles under all five tested scenarios including changes to the scoring weights and assumptions about missing experience. This makes it a reasonable first search term within this dataset. The four ranked titles account for 55 of the 66 target postings so students should still search beyond them.\nThe score needs careful interpretation. Among postings with a valid minimum-experience record, all four ranked titles had a recorded minimum of 0–2 years. Experience therefore did not distinguish them in the main score. Management Analyst ranked first largely because it had more postings and relatively complete qualification information."
   },
   {
-    "objectID": "introduction.html#research-questions",
-    "href": "introduction.html#research-questions",
-    "title": "Introduction",
-    "section": "Research Questions",
-    "text": "Research Questions\n\nWhat does the dataset show about the broader job market in NAICS 6113?\nWhat education and experience are recorded for the selected Business and Management Analyst postings?\nWhich skills appear in the selected postings, and how do the team members’ self-ratings compare with the project’s proficiency targets?"
-  },
-  {
-    "objectID": "introduction.html#data-scope-and-analytical-approach",
-    "href": "introduction.html#data-scope-and-analytical-approach",
-    "title": "Introduction",
-    "section": "Data Scope and Analytical Approach",
-    "text": "Data Scope and Analytical Approach\nThe starting dataset contains 1,039 postings labeled NAICS 6113. The Market Baseline provides context for the broader industry sample.\nFollowing the title-based rules described in Data Preparation, we identified 66 unique postings for the Business and Management Analyst pathway. The cohort includes roles such as Management Analyst, Program Analyst, and Business Analyst. The Career Evaluation summarizes education and experience for this cohort, and the Skill Gap Analysis uses the same 66 postings to examine recorded skills.\nThe findings describe this title-screened cohort. Job titles can capture roles with different duties, and some postings lack qualification or skill information."
-  },
-  {
-    "objectID": "introduction.html#research-background",
-    "href": "introduction.html#research-background",
-    "title": "Introduction",
-    "section": "Research Background",
-    "text": "Research Background\nResearch universities can contribute to regional economic activity (Lendel 2010). Within higher education, analytics work can support decisions about enrollment, student retention, program evaluation, and institutional reporting. These responsibilities can appear under different job titles, including data analyst, institutional research analyst, and reporting analyst.\nFor students exploring this career path, job postings can show how employers describe the work and what qualifications they list. We examine both job titles and descriptions because a title alone may not reveal whether data analysis is a significant part of the role."
-  },
-  {
-    "objectID": "introduction.html#how-to-read-the-results",
-    "href": "introduction.html#how-to-read-the-results",
-    "title": "Introduction",
-    "section": "How to Read the Results",
-    "text": "How to Read the Results\nStudents exploring analytics careers in higher education can use the results to identify job titles worth searching for and qualifications worth checking in the original postings. The market baseline provides context for NAICS 6113, while the career evaluation examines education and experience in the keyword-screened sample. The skill gap analysis examines the skills that appear in the postings.\nThe findings depend on the dataset and screening rules. Some candidates may fall outside the target career pathway, and some postings lack qualification information. These results can guide further research into specific roles and employers."
-  },
-  {
-    "objectID": "introduction.html#analytics-in-higher-education",
-    "href": "introduction.html#analytics-in-higher-education",
-    "title": "Introduction",
-    "section": "Analytics in Higher Education",
-    "text": "Analytics in Higher Education\nColleges and universities make decisions about which programs to offer, how to support students, and where to allocate resources. Data analysts can help answer questions such as: Which programs are seeing changes in enrollment? At what point do students tend to leave a program? How do participation and completion rates vary across student groups? Answering these questions can involve combining records from different systems, checking data quality, and explaining the results to decision-makers.\nFor students exploring this career path, the work can take several forms. An institutional research role might analyze enrollment and graduation patterns. An admissions reporting role might track how applicants move from application to enrollment. A program evaluation role might examine participation and outcomes. These examples help explain why our search covers job descriptions as well as titles."
-  },
-  {
-    "objectID": "introduction.html#industry-and-career-scope",
-    "href": "introduction.html#industry-and-career-scope",
-    "title": "Introduction",
-    "section": "Industry and Career Scope",
-    "text": "Industry and Career Scope\nWe use NAICS 6113 to define the industry scope and look for analytics responsibilities within that industry. A posting can come from a university and still be unrelated to analytics. Likewise, a title such as “Analyst” can describe very different responsibilities depending on the employer and department. We therefore treat keyword matches as candidates and use the career evaluation to show how the choice of screening rule affects the results.\nThis distinction matters for students who want to decide which roles to search for and what to prepare before applying. For example, an applicant can use the postings to identify relevant qualifications, then compare those qualifications with their coursework and portfolio. The project provides a starting point for that comparison by showing which requirements appear in the sample and where information is missing."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Team",
+    "objectID": "final_recommendations.html#where-to-start-the-search",
+    "href": "final_recommendations.html#where-to-start-the-search",
+    "title": "Final Recommendations",
     "section": "",
-    "text": "Team member information and project responsibilities will be added here."
+    "text": "Students exploring Business and Management Analyst work within NAICS 6113 should start by searching for Management Analyst, then expand to Program Analyst and related titles. Management Analyst appeared in 25 of the 66 target postings; Program Analyst appeared in 14. Searching both names covers the two most frequent titles in this sample.\nThe Final Analysis also ranked Management Analyst first among four common titles under all five tested scenarios including changes to the scoring weights and assumptions about missing experience. This makes it a reasonable first search term within this dataset. The four ranked titles account for 55 of the 66 target postings so students should still search beyond them.\nThe score needs careful interpretation. Among postings with a valid minimum-experience record, all four ranked titles had a recorded minimum of 0–2 years. Experience therefore did not distinguish them in the main score. Management Analyst ranked first largely because it had more postings and relatively complete qualification information."
   },
   {
-    "objectID": "about.html#project-team",
-    "href": "about.html#project-team",
-    "title": "Team",
-    "section": "",
-    "text": "Team member information and project responsibilities will be added here."
+    "objectID": "final_recommendations.html#decide-whether-a-role-actually-fits",
+    "href": "final_recommendations.html#decide-whether-a-role-actually-fits",
+    "title": "Final Recommendations",
+    "section": "Decide Whether a Role Actually Fits",
+    "text": "Decide Whether a Role Actually Fits\nOur target cohort was selected by job title. An “Analyst” title does not tell a student how much data analysis the work involves. After finding a posting, students should check its responsibilities for activities they want to do such as analyzing operational data, evaluating programs, preparing reports or communicating findings. They should also check the specific education and experience requirements before applying.\nThe Career Evaluation is useful for comparing what was recorded across postings but some qualification fields are missing. In particular, a recorded minimum of zero years should not be treated as confirmation that a role accepts applicants without prior experience. The full posting is the better source for an application decision."
+  },
+  {
+    "objectID": "final_recommendations.html#prepare-evidence-of-analytical-work",
+    "href": "final_recommendations.html#prepare-evidence-of-analytical-work",
+    "title": "Final Recommendations",
+    "section": "Prepare Evidence of Analytical Work",
+    "text": "Prepare Evidence of Analytical Work\nA student pursuing these roles would benefit from a small, complete work sample: define a question, clean a dataset, present a useful chart or dashboard and explain the finding and its limits. This gives an employer something concrete to evaluate and can be adapted to the responsibilities of a particular posting.\nThe Skill Gap Analysis found skill records for 64 of the 66 target postings but individual analytics skills were rarely recorded: Data Analysis and Data Quality each appeared in two postings and Power BI appeared in one. Students should use the skills named in the specific jobs they want to guide what they practice and show."
+  },
+  {
+    "objectID": "final_recommendations.html#keep-the-two-samples-separate",
+    "href": "final_recommendations.html#keep-the-two-samples-separate",
+    "title": "Final Recommendations",
+    "section": "Keep the Two Samples Separate",
+    "text": "Keep the Two Samples Separate\nThe Market Baseline describes 1,039 postings across the NAICS 6113 industry. Its $52,000 median annual salary comes from 138 industry postings with valid salary data. It should not be used as the expected salary for the 66 target postings. Students should check pay in individual postings when it is available.\nThe target cohort is small and was selected using titles. It may miss relevant work advertised under other names and may include jobs whose duties are less data-focused than their titles suggest. The ranking helps students organize a search within this sample; the final choice of where to apply still depends on the full job description and the student’s own interests and qualifications."
   },
   {
     "objectID": "skill_gap_analysis.html",
