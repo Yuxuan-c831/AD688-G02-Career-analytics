@@ -69,7 +69,7 @@ education_counts["Share of cohort"] = (
 ).map("{:.1%}".format)
 
 print(f"Postings with at least one education label: {education['job_id'].nunique()} of {total}")
-display(education_counts.reset_index(drop=True))
+display(education_counts.style.hide(axis="index"))
 ```
 
 ## Recorded Minimum Work Experience
@@ -104,7 +104,7 @@ experience_counts["Share of cohort"] = (
 ).map("{:.1%}".format)
 
 print(f"Postings with a valid minimum experience value: {years.ge(0).sum()} of {total}")
-display(experience_counts)
+display(experience_counts.style.hide(axis="index"))
 ```
 
 A recorded minimum of zero years should be checked against the original
@@ -146,12 +146,73 @@ coverage["Share of cohort"] = (
     coverage["Postings"] / total
 ).map("{:.1%}".format)
 
-display(coverage)
+display(coverage.style.hide(axis="index"))
 ```
 
 The last row shows how many postings can support a joint comparison
 of education labels and minimum experience. Education labels may
 describe several qualifications for the same posting.
+
+## Career Pathways by Job Title
+
+We compare the job titles that appear most often in the 66-posting
+cohort. For each title, we report posting counts, the number with
+usable minimum-experience data, and the median recorded minimum
+experience. Title variants that differ only in capitalization or
+spacing are combined.
+
+```{python}
+#| echo: false
+
+role_jobs = jobs[["job_id", "title_clean", "minimum_experience"]].copy()
+role_jobs["Job title"] = (
+    role_jobs["title_clean"]
+    .astype("string")
+    .str.strip()
+    .str.replace(r"\s+", " ", regex=True)
+    .str.casefold()
+    .replace("", pd.NA)
+)
+role_jobs = role_jobs.dropna(subset=["Job title"])
+
+minimum = pd.to_numeric(role_jobs["minimum_experience"], errors="coerce")
+role_jobs["Valid minimum"] = minimum.where(
+    minimum.ge(0) & minimum.lt(float("inf"))
+)
+
+role_summary = (
+    role_jobs.groupby("Job title", as_index=False)
+    .agg(
+        postings=("job_id", "nunique"),
+        usable_experience=("Valid minimum", "count"),
+        median_years=("Valid minimum", "median"),
+    )
+    .sort_values(["postings", "Job title"], ascending=[False, True])
+    .head(8)
+    .reset_index(drop=True)
+)
+
+role_summary["Job title"] = role_summary["Job title"].str.title()
+role_summary["Experience data coverage"] = (
+    role_summary["usable_experience"] / role_summary["postings"]
+).map("{:.1%}".format)
+role_summary["median_years"] = role_summary["median_years"].map(
+    lambda value: f"{value:g}" if pd.notna(value) else "Not available"
+)
+
+display(role_summary.rename(columns={
+    "postings": "Postings",
+    "usable_experience": "Postings with usable experience",
+    "median_years": "Median recorded minimum (years)",
+}).style.hide(axis="index"))
+```
+
+The posting count can help students decide which titles to search for
+first. The experience column provides a starting point for comparing
+roles. Where a title has few usable records, the median can depend on
+only one or two postings. A recorded minimum of zero years should be
+checked against the original job description before drawing conclusions
+about entry-level accessibility.
 
 ## Findings and Career Implications
 
@@ -197,11 +258,19 @@ findings.append(
 display(Markdown("\n".join(findings)))
 ```
 
-For students exploring business and management analyst roles, these
-results can help identify which qualifications to check first. Before
-applying, students should read the original posting to distinguish
-required and preferred qualifications and confirm whether prior
-experience is expected.
+### Which Job Titles Should Students Search For?
+
+Management Analyst and Program Analyst were the two most common
+titles in the cohort. Together, they accounted for 39 of 66 postings
+(59.1%). Students can start with these titles and then review the
+job descriptions for responsibilities such as analyzing operational
+data, evaluating programs, or preparing reports.
+
+When comparing experience requirements, check how many postings
+contribute to each median. A median based on a small number of
+postings is best treated as a starting point for reviewing individual
+roles. Students can then use the [Skill Gap Analysis](skill_gap_analysis.qmd)
+to identify skills to practice for the roles they want to pursue.
 
 ## Limitations
 
